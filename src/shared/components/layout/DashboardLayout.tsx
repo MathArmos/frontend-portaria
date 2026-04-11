@@ -1,20 +1,19 @@
+import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
-import { Outlet } from 'react-router-dom';
+import { LayoutWrapper, MainColumn, MainContent } from './style';
 
 export function DashboardLayout() {
   return (
-    <div className="flex min-h-screen bg-[#e8edf5] overflow-hidden p-2 gap-2">
+    <LayoutWrapper>
       <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
+      <MainColumn>
         <Header />
-
-        {/* Main Content Area */}
-        <main className="flex-1 overflow-auto p-4 sm:p-8 pt-2">
+        <MainContent>
           {/* Outlet is where the child route components will be rendered */}
           <Outlet />
-        </main>
-      </div>
-    </div>
+        </MainContent>
+      </MainColumn>
+    </LayoutWrapper>
   );
 }
