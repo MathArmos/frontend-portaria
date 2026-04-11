@@ -1,5 +1,4 @@
-import React from 'react';
-import { LayoutDashboard, Users, ShieldAlert, Settings, HelpCircle, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, ShieldAlert, HelpCircle, LogOut } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
@@ -30,10 +29,9 @@ export function Sidebar() {
             key={item.name}
             to={item.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 font-medium ${
-                isActive
-                  ? 'bg-red-500 text-white shadow-md shadow-red-500/20'
-                  : 'text-slate-500 hover:bg-white/50 hover:text-slate-800'
+              `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 font-medium ${isActive
+                ? 'bg-red-500 text-white shadow-md shadow-red-500/20'
+                : 'text-slate-500 hover:bg-white/50 hover:text-slate-800'
               }`
             }
           >
