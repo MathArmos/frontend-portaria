@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { DashboardLayout } from '@/shared/components/layout/DashboardLayout';
 import { GlassPanel, Heading, TextMuted } from '@/uikit';
 
@@ -18,6 +19,8 @@ const PagePlaceholder = ({ title }: { title: string }) => (
   </GlassPanel>
 );
 
+const OccurrencesModule = lazy(() => import('@/modules/occurrences'));
+
 export function AppRouter() {
   return (
     <BrowserRouter>
@@ -26,7 +29,7 @@ export function AppRouter() {
           <Route index element={<DashboardHome />} />
           <Route path="agent" element={<PagePlaceholder title="Gestão de Agentes" />} />
           <Route path="acesso" element={<PagePlaceholder title="Controle de Acessos" />} />
-          <Route path="ocorrencias" element={<PagePlaceholder title="Registro de Ocorrências" />} />
+          <Route path="ocorrencias" element={<Suspense fallback={null}><OccurrencesModule /></Suspense>} />
         </Route>
       </Routes>
     </BrowserRouter>
