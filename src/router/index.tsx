@@ -20,6 +20,8 @@ const PagePlaceholder = ({ title }: { title: string }) => (
 );
 
 const OccurrencesModule = lazy(() => import('@/modules/occurrences'));
+const DevicesModule = lazy(() => import('@/modules/devices'));
+const ResidentProfile = lazy(() => import('@/modules/quality/ResidentProfile'));
 
 export function AppRouter() {
   return (
@@ -28,8 +30,9 @@ export function AppRouter() {
         <Route path="/" element={<DashboardLayout />}>
           <Route index element={<DashboardHome />} />
           <Route path="agent" element={<PagePlaceholder title="Gestão de Agentes" />} />
-          <Route path="acesso" element={<PagePlaceholder title="Controle de Acessos" />} />
+          <Route path="acesso" element={<Suspense fallback={null}><DevicesModule /></Suspense>} />
           <Route path="ocorrencias" element={<Suspense fallback={null}><OccurrencesModule /></Suspense>} />
+          <Route path="qualidade/morador/:id" element={<Suspense fallback={null}><ResidentProfile /></Suspense>} />
         </Route>
       </Routes>
     </BrowserRouter>
