@@ -10,6 +10,7 @@ import {
 } from './style';
 import { IconButton } from '@/uikit';
 import { Text, Caption } from '@/uikit';
+import { ThemeToggle } from '@/shared/components/ThemeToggle';
 
 export function Header() {
   return (
@@ -28,6 +29,7 @@ export function Header() {
       <TopActions>
         {/* Actions */}
         <div style={{ display: 'flex', gap: '16px' }}>
+          <ThemeToggle />
           <IconButton>
             <Bell size={20} />
             <NotificationDot />

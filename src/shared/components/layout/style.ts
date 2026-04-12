@@ -50,7 +50,7 @@ export const ProfileSection = styled.div`
   align-items: center;
   gap: 12px;
   padding-left: 24px;
-  border-left: 1px solid rgba(148, 163, 184, 0.4);
+  border-left: 1px solid var(--color-border-strong);
 `
 
 export const AvatarInfo = styled.div`
@@ -63,10 +63,10 @@ export const AvatarImageWrapper = styled.div`
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  background: #e2e8f0;
+  background: var(--color-surface-raised);
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-surface);
 
   img {
     width: 100%;
@@ -83,7 +83,7 @@ export const NotificationDot = styled.span`
   height: 8px;
   background-color: var(--color-danger);
   border-radius: var(--radius-full);
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-surface);
 `
 
 // ─── Sidebar ───────────────────────────────────────────────────────────────
@@ -134,11 +134,11 @@ export const StyledNavLink = styled(NavLink)`
   border-radius: var(--radius-md);
   transition: all 0.2s ease;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
   text-decoration: none;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: var(--color-hover-bg);
     color: var(--color-text);
   }
 
@@ -154,8 +154,19 @@ export const StyledNavLink = styled(NavLink)`
   }
 `
 
+export const SidebarBadge = styled.span`
+  background: var(--color-danger);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-left: auto;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+`
+
 export const SidebarFooter = styled.div`
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  border-top: 1px solid var(--color-border-subtle);
   padding-top: 16px;
   display: flex;
   flex-direction: column;
@@ -172,7 +183,7 @@ export const FooterButton = styled.button<{ $danger?: boolean }>`
   border-radius: var(--radius-md);
   border: none;
   background: transparent;
-  color: ${({ $danger }) => ($danger ? 'var(--color-danger)' : '#64748b')};
+  color: ${({ $danger }) => ($danger ? 'var(--color-danger)' : 'var(--color-text-muted)')};
   font-weight: 500;
   font-family: inherit;
   font-size: 16px;
@@ -180,7 +191,7 @@ export const FooterButton = styled.button<{ $danger?: boolean }>`
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: var(--color-hover-bg);
     color: ${({ $danger }) => ($danger ? '#dc2626' : 'var(--color-text)')};
   }
 

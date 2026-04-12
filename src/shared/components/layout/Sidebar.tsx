@@ -1,5 +1,15 @@
-import { LayoutDashboard, Users, ShieldAlert, HelpCircle, LogOut } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { LayoutDashboard, Users, ShieldAlert, HelpCircle, LogOut, AlertTriangle } from 'lucide-react';
+import { Heading } from '@/uikit';
+import {
+  SidebarWrapper,
+  BrandArea,
+  BrandLogo,
+  NavMenu,
+  StyledNavLink,
+  SidebarBadge,
+  SidebarFooter,
+  FooterButton,
+} from './style';
 
 const navItems = [
   { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
@@ -8,50 +18,40 @@ const navItems = [
   { name: 'Ocorrências', icon: AlertTriangle, path: '/ocorrencias' },
 ];
 
-// Fallback if missing icon. I'll import AlertTriangle right now.
-import { AlertTriangle } from 'lucide-react';
-
 export function Sidebar() {
   return (
-    <aside className="w-64 flex-shrink-0 flex flex-col justify-between py-6 px-4">
+    <SidebarWrapper>
       {/* Brand Logo */}
-      <div className="flex items-center gap-3 px-2 mb-10">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/30 text-white font-bold text-sm">
-          P
-        </div>
-        <span className="text-xl font-semibold tracking-tight text-slate-800">Portaria</span>
-      </div>
+      <BrandArea>
+        <BrandLogo>P</BrandLogo>
+        <Heading $size="md" $weight="bold">Portaria</Heading>
+      </BrandArea>
 
       {/* Main Navigation */}
-      <nav className="flex-1 space-y-2">
+      <NavMenu>
         {navItems.map((item) => (
-          <NavLink
+          <StyledNavLink
             key={item.name}
             to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 font-medium ${isActive
-                ? 'bg-red-500 text-white shadow-md shadow-red-500/20'
-                : 'text-slate-500 hover:bg-white/50 hover:text-slate-800'
-              }`
-            }
           >
-            <item.icon className="w-5 h-5" />
+            <item.icon />
             <span>{item.name}</span>
-          </NavLink>
+            {item.name === 'Ocorrências' && <SidebarBadge>3</SidebarBadge>}
+          </StyledNavLink>
         ))}
-      </nav>
+      </NavMenu>
 
       {/* Bottom Footer Links */}
-      <div className="border-t border-slate-200/50 pt-4 space-y-2 mt-auto">
-        <button className="flex w-full items-center gap-3 px-4 py-3 rounded-2xl text-slate-500 hover:bg-white/50 hover:text-slate-800 transition-all font-medium">
-          <HelpCircle className="w-5 h-5" />
+      <SidebarFooter>
+        <FooterButton>
+          <HelpCircle />
           <span>Help</span>
-        </button>
-        <button className="flex w-full items-center gap-3 px-4 py-3 rounded-2xl text-red-500 hover:bg-white/50 hover:text-red-600 transition-all font-medium mt-2">
-          <LogOut className="w-5 h-5" />
+        </FooterButton>
+        <FooterButton $danger>
+          <LogOut />
           <span>Log Out</span>
-        </button>
-      </div>
-    </aside>
+        </FooterButton>
+      </SidebarFooter>
+    </SidebarWrapper>
   );
 }
