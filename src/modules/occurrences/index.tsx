@@ -1,9 +1,10 @@
-import { 
-  ModuleWrapper, 
-  DoubleBezelContainer, 
-  InnerCore, 
-  ModuleTitle, 
+import {
+  ModuleWrapper,
+  DoubleBezelContainer,
+  InnerCore,
+  ModuleTitle,
   HeaderActions,
+  HeaderRight,
   FilterBar,
   StyledSelect
 } from './style'
@@ -45,34 +46,36 @@ const OccurrencesModule: React.FC = () => {
           <TextMuted>Gestão e acompanhamento de incidentes no condomínio.</TextMuted>
         </div>
 
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+        <HeaderRight>
           <Button onClick={() => modals.create.open()}>
             <Plus size={18} /> Nova Ocorrência
           </Button>
 
           <FilterBar>
-          <StyledSelect 
-            value={filters.status} 
-            onChange={(e) => filters.setStatus(e.target.value as OccurrenceStatus | 'ALL')}
-          >
-            <option value="ALL">Todos os Status</option>
-            <option value="OPEN">Abertas</option>
-            <option value="IN_PROGRESS">Em Andamento</option>
-            <option value="RESOLVED">Resolvidas</option>
-          </StyledSelect>
+            <StyledSelect
+              value={filters.status}
+              onChange={(e) => filters.setStatus(e.target.value as OccurrenceStatus | 'ALL')}
+            >
+              <option value="ALL">Todos os Status</option>
+              <option value="OPEN">Aberta</option>
+              <option value="IN_PROGRESS">Em progresso</option>
+              <option value="RESOLVED">Resolvido</option>
+            </StyledSelect>
 
-          <StyledSelect 
-            value={filters.type} 
-            onChange={(e) => filters.setType(e.target.value)}
-          >
-            <option value="ALL">Todos os Tipos</option>
-            <option value="BARULHO">Barulho</option>
-            <option value="SEGURANCA">Segurança</option>
-            <option value="MANUTENCAO">Manutenção</option>
-            <option value="BLOQUEIO_EXCLUSAO">Bloqueio/Exclusão</option>
-          </StyledSelect>
-        </FilterBar>
-        </div>
+            <StyledSelect
+              value={filters.type}
+              onChange={(e) => filters.setType(e.target.value)}
+            >
+              <option value="ALL">Todos os Tipos</option>
+              <option value="BARULHO">Barulho</option>
+              <option value="SEGURANÇA">Segurança</option>
+              <option value="MANUTENÇÃO">Manutenção</option>
+              <option value="BLOQUEIO_EXCLUSAO">Bloqueio / Exclusão</option>
+              <option value="TAG_REQUEST">Solicitação de tag</option>
+              <option value="IMAGE_REQUEST">Solicitação de imagem</option>
+            </StyledSelect>
+          </FilterBar>
+        </HeaderRight>
       </HeaderActions>
 
       <DoubleBezelContainer>

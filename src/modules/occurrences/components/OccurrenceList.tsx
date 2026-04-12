@@ -1,6 +1,7 @@
 import React from 'react'
-import { Table, Th, Td, Tr, OriginTag, StatusBadge } from '../style'
-import { Occurrence } from '../hooks/useOccurrences'
+import { Table, Th, Td, Tr, OriginTag, StatusBadge, TypeLabel, ResidentName, SubText, DatePrimary } from '../style'
+import { formatType, formatStatus } from '@/shared/utils/occurrences'
+import type { Occurrence } from '@/shared/types/domain'
 
 interface OccurrenceListProps {
   occurrences: Occurrence[]
@@ -23,25 +24,23 @@ const OccurrenceList: React.FC<OccurrenceListProps> = ({ occurrences, onSelect }
         {occurrences.map((occ) => (
           <Tr key={occ.id} onClick={() => onSelect(occ.id)} style={{ cursor: 'pointer' }}>
             <Td>
-              <div style={{ fontWeight: 600 }}>{occ.type}</div>
+              <TypeLabel>{formatType(occ.type)}</TypeLabel>
             </Td>
             <Td>
-              <div style={{ fontWeight: 500 }}>{occ.resident}</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.6 }}>{occ.condominium}</div>
+              <ResidentName>{occ.resident}</ResidentName>
+              <SubText>{occ.condominium}</SubText>
             </Td>
             <Td>
-              <StatusBadge $status={occ.status}>{occ.status}</StatusBadge>
+              <StatusBadge $status={occ.status}>{formatStatus(occ.status)}</StatusBadge>
             </Td>
             <Td>
               <OriginTag $origin={occ.origin}>{occ.origin}</OriginTag>
             </Td>
             <Td>
-              <div style={{ fontSize: '0.9rem' }}>
-                {new Date(occ.createdAt).toLocaleDateString()}
-              </div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.6 }}>
+              <DatePrimary>{new Date(occ.createdAt).toLocaleDateString()}</DatePrimary>
+              <SubText>
                 {new Date(occ.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </div>
+              </SubText>
             </Td>
           </Tr>
         ))}

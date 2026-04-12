@@ -1,27 +1,38 @@
 import React, { useState } from 'react'
-import { 
-  ModalOverlay, 
-  ModalContent, 
-  ModalHeader, 
-  ModalBody, 
-  ModalFooter,
-  InnerCore
-} from '../style'
+import { Overlay, ModalPanel, ModalHeader, ModalBody, ModalFooter } from '@/uikit'
 import { Heading, TextMuted, Button, Input, TextArea } from '@/uikit'
+import {
+  StepWrapper,
+  OptionItem,
+  TypeGrid,
+  TypeOptionItem,
+  InputRow,
+  SuggestionHint,
+} from '../style'
+import { formatType } from '@/shared/utils/occurrences'
 import { X, ChevronRight, ChevronLeft, Check } from 'lucide-react'
 
 interface CreateOccurrenceProps {
   onClose: () => void
-  onSave: (data: any) => void
+  onSave: (data: FormData) => void
 }
+
+interface FormData {
+  condo: string
+  apartment: string
+  resident: string
+  type: string
+  reason: string
+  description: string
+}
+
+const CONDOS = ['Residencial Aurora', 'Solar das Palmeiras', 'Edifício Horizonte']
+const TYPES  = ['BARULHO', 'SEGURANÇA', 'MANUTENÇÃO', 'BLOQUEIO_EXCLUSAO', 'TAG_REQUEST', 'IMAGE_REQUEST']
 
 const CreateOccurrence: React.FC<CreateOccurrenceProps> = ({ onClose, onSave }) => {
   const [step, setStep] = useState(1)
-  const [formData, setFormData] = useState({
-    condo: '',
-    resident: '',
-    type: '',
-    reason: ''
+  const [formData, setFormData] = useState<FormData>({
+    condo: '', apartment: '', resident: '', type: '', reason: '', description: ''
   })
 
   const nextStep = () => setStep(prev => Math.min(prev + 1, 4))
@@ -32,101 +43,105 @@ const CreateOccurrence: React.FC<CreateOccurrenceProps> = ({ onClose, onSave }) 
     onClose()
   }
 
+  const isNextDisabled =
+    (step === 1 && !formData.condo) ||
+    (step === 2 && !formData.resident) ||
+    (step === 3 && !formData.type)
+
   const renderStep = () => {
-    switch(step) {
+    switch (step) {
       case 1:
         return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <StepWrapper>
             <Heading $size="sm">1. Selecione o Condomínio</Heading>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {['Residencial Aurora', 'Solar das Palmeiras', 'Edifício Horizonte'].map(c => (
-                <div 
-                  key={c}
-                  onClick={() => { setFormData({...formData, condo: c}); nextStep(); }}
-                  style={{ 
-                    padding: '16px', 
-                    background: formData.condo === c ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255,255,255,0.05)', 
-                    border: `1px solid ${formData.condo === c ? 'var(--color-primary)' : 'rgba(255,255,255,0.1)'}`,
-                    borderRadius: '12px',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {c}
-                </div>
-              ))}
-            </div>
-          </div>
+            {CONDOS.map(c => (
+              <OptionItem
+                key={c}
+                $selected={formData.condo === c}
+                onClick={() => { setFormData({ ...formData, condo: c }); nextStep() }}
+              >
+                {c}
+              </OptionItem>
+            ))}
+          </StepWrapper>
         )
+
       case 2:
         return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <StepWrapper>
             <Heading $size="sm">2. Qual o Morador?</Heading>
             <TextMuted>Filtrando por: {formData.condo}</TextMuted>
-            <Input 
-              placeholder="Digite o nome ou apartamento..." 
-              autoFocus
-              value={formData.resident}
-              onChange={(e) => setFormData({...formData, resident: e.target.value})}
-            />
-            <div style={{ fontSize: '0.8rem', opacity: 0.6 }}>
-              Sugestões: João Silva (Apt 101), Maria Oliveira (Apt 502)
-            </div>
-          </div>
+            <InputRow>
+              <Input
+                placeholder="Apt."
+                style={{ width: '80px' }}
+                value={formData.apartment}
+                onChange={(e) => setFormData({ ...formData, apartment: e.target.value })}
+              />
+              <Input
+                placeholder="Nome do morador..."
+                style={{ flex: 1 }}
+                autoFocus
+                value={formData.resident}
+                onChange={(e) => setFormData({ ...formData, resident: e.target.value })}
+              />
+            </InputRow>
+            <SuggestionHint>Sugestões: Fernanda Castelo (Apt 101), Rodrigo Menezes (Apt 502)</SuggestionHint>
+          </StepWrapper>
         )
+
       case 3:
         return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <StepWrapper>
             <Heading $size="sm">3. Tipo da Ocorrência</Heading>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-              {['BARULHO', 'SEGURANÇA', 'MANUTENÇÃO', 'BLOQUEIO_EXCLUSAO'].map(t => (
-                <div 
+            <TypeGrid>
+              {TYPES.map(t => (
+                <TypeOptionItem
                   key={t}
-                  onClick={() => { setFormData({...formData, type: t}); nextStep(); }}
-                  style={{ 
-                    padding: '20px', 
-                    background: formData.type === t ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255,255,255,0.05)', 
-                    border: `1px solid ${formData.type === t ? 'var(--color-primary)' : 'rgba(255,255,255,0.1)'}`,
-                    borderRadius: '12px',
-                    cursor: 'pointer',
-                    textAlign: 'center',
-                    fontWeight: 600,
-                    fontSize: '0.8rem'
-                  }}
+                  $selected={formData.type === t}
+                  onClick={() => { setFormData({ ...formData, type: t }); nextStep() }}
                 >
-                  {t}
-                </div>
+                  {formatType(t)}
+                </TypeOptionItem>
               ))}
-            </div>
-          </div>
+            </TypeGrid>
+          </StepWrapper>
         )
+
       case 4:
         return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <StepWrapper>
             <Heading $size="sm">4. Detalhes Finais</Heading>
-            <TextArea 
-              placeholder="Descreva o que aconteceu..." 
-              rows={5}
+            <Input
+              placeholder="Motivo curto (ex: Morador reclamou do som)"
               value={formData.reason}
-              onChange={(e) => setFormData({...formData, reason: e.target.value})}
+              onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
             />
-          </div>
+            <TextArea
+              placeholder="Descrição detalhada do que aconteceu..."
+              rows={4}
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            />
+          </StepWrapper>
         )
-      default: return null
+
+      default:
+        return null
     }
   }
 
   return (
-    <ModalOverlay onClick={onClose}>
-      <ModalContent onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
+    <Overlay onClick={onClose}>
+      <ModalPanel $width="500px" onClick={(e) => e.stopPropagation()}>
         <ModalHeader>
           <Heading $size="md">Nova Ocorrência</Heading>
-          <Button $variant="ghost" $size="sm" onClick={onClose} style={{ padding: '8px' }}>
+          <Button $variant="ghost" $size="sm" onClick={onClose}>
             <X size={20} />
           </Button>
         </ModalHeader>
 
-        <ModalBody style={{ minHeight: '300px' }}>
+        <ModalBody style={{ minHeight: '280px' }}>
           {renderStep()}
         </ModalBody>
 
@@ -136,22 +151,19 @@ const CreateOccurrence: React.FC<CreateOccurrenceProps> = ({ onClose, onSave }) 
               <ChevronLeft size={18} /> Voltar
             </Button>
           )}
-          
+
           {step < 4 ? (
-            <Button 
-              disabled={!formData.condo || (step === 2 && !formData.resident) || (step === 3 && !formData.type)}
-              onClick={nextStep}
-            >
+            <Button disabled={isNextDisabled} onClick={nextStep}>
               Próximo <ChevronRight size={18} />
             </Button>
           ) : (
-            <Button onClick={handleFinish} style={{ background: 'var(--color-success)' }}>
+            <Button $variant="success" onClick={handleFinish}>
               <Check size={18} /> Finalizar Registro
             </Button>
           )}
         </ModalFooter>
-      </ModalContent>
-    </ModalOverlay>
+      </ModalPanel>
+    </Overlay>
   )
 }
 

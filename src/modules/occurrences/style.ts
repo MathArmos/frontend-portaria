@@ -1,7 +1,6 @@
 import styled from 'styled-components'
 
 // ─── Double-Bezel Card Pattern ─────────────────────────────────────────────
-// As defined in design.md: Outer shell with large radius + Inner core
 
 export const ModuleWrapper = styled.div`
   display: flex;
@@ -19,17 +18,17 @@ export const DoubleBezelContainer = styled.div`
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2rem; /* As per design.md */
-  padding: 8px; /* The "shell" spacing */
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  padding: 8px;
   box-shadow: var(--glass-shadow);
   position: relative;
   overflow: hidden;
 `
 
 export const InnerCore = styled.div`
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
   border-radius: calc(2rem - 8px);
   padding: 24px;
   min-height: 400px;
@@ -38,7 +37,7 @@ export const InnerCore = styled.div`
   gap: 20px;
 `
 
-// ─── Typography & Elements ──────────────────────────────────────────────────
+// ─── Typography & Header ────────────────────────────────────────────────────
 
 export const ModuleTitle = styled.h1`
   font-size: 2.5rem;
@@ -53,6 +52,12 @@ export const HeaderActions = styled.div`
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 12px;
+`
+
+export const HeaderRight = styled.div`
+  display: flex;
+  gap: 16px;
+  align-items: center;
 `
 
 // ─── Table & Listing ───────────────────────────────────────────────────────
@@ -77,13 +82,13 @@ export const Td = styled.td`
   padding: 20px;
   font-size: 0.95rem;
   color: var(--color-text);
-  background: rgba(255, 255, 255, 0.02);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
   transition: all 0.3s ease;
 
   &:first-child {
-    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 1px solid var(--color-border-subtle);
     border-top-left-radius: 16px;
     border-bottom-left-radius: 16px;
     position: relative;
@@ -91,7 +96,7 @@ export const Td = styled.td`
   }
 
   &:last-child {
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid var(--color-border-subtle);
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
   }
@@ -104,10 +109,10 @@ export const Tr = styled.tr`
   &:hover {
     transform: translateY(-2px) scale(1.005);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-    
+
     td {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--color-surface-raised);
+      border-color: var(--color-border-strong);
     }
 
     td:first-child::before {
@@ -117,11 +122,34 @@ export const Tr = styled.tr`
       top: 0;
       bottom: 0;
       width: 4px;
-      /* Using a subtle blue glow for the list indicator */
-      background: #3b82f6;
-      box-shadow: 0 0 12px #3b82f6;
+      background: var(--color-primary);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
     }
   }
+`
+
+// ─── Table Cell Content ────────────────────────────────────────────────────
+
+export const TypeLabel = styled.div`
+  font-weight: 600;
+  color: var(--color-text);
+`
+
+export const ResidentName = styled.div`
+  font-weight: 500;
+  color: var(--color-text);
+`
+
+export const SubText = styled.div`
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+  margin-top: 2px;
+`
+
+export const DatePrimary = styled.div`
+  font-size: 0.9rem;
+  color: var(--color-text);
 `
 
 // ─── Badges & Tags ──────────────────────────────────────────────────────────
@@ -132,7 +160,7 @@ export const OriginTag = styled.span<{ $origin: 'AGENT' | 'OPERATOR' | 'QUALITY'
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  
+
   ${({ $origin }) => {
     switch ($origin) {
       case 'AGENT':
@@ -171,14 +199,13 @@ export const StatusBadge = styled.span<{ $status: string }>`
     border-radius: 50%;
     background: ${({ $status }) => {
       switch ($status) {
-        case 'OPEN': return '#ef4444';
-        case 'IN_PROGRESS': return '#3b82f6';
-        case 'RESOLVED': return '#10b981';
-        case 'CRITICAL': return '#000000';
-        default: return '#cbd5e1';
+        case 'OPEN':        return '#ef4444'
+        case 'IN_PROGRESS': return '#3b82f6'
+        case 'RESOLVED':    return '#10b981'
+        case 'CRITICAL':    return '#0f172a'
+        default:            return '#cbd5e1'
       }
     }};
-    box-shadow: 0 0 8px ${({ $status }) => ($status === 'CRITICAL' ? 'rgba(0,0,0,0.4)' : 'transparent')};
   }
 `
 
@@ -194,8 +221,8 @@ export const FilterBar = styled.div`
 export const StyledSelect = styled.select`
   padding: 8px 16px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--input-bg);
+  border: 1px solid var(--color-border-subtle);
   color: var(--color-text);
   font-family: inherit;
   font-size: 0.9rem;
@@ -205,78 +232,147 @@ export const StyledSelect = styled.select`
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--input-bg-focus);
   }
 
   &:focus {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
   }
-
-  option {
-    background: #ffffff;
-    color: #1e293b;
-  }
 `
 
-// ─── Modal / Drawer ────────────────────────────────────────────────────────
+// ─── Details Modal Content ─────────────────────────────────────────────────
 
-export const ModalOverlay = styled.div`
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(24px); /* deep blur 3xl-ish */
-  -webkit-backdrop-filter: blur(24px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 20px;
-  animation: fadeIn 0.3s ease;
+export const SectionLabel = styled.div`
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
 `
 
-export const ModalContent = styled.div`
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(16px);
-  border-radius: 2rem;
-  width: 100%;
-  max-width: 600px;
-  max-height: 90vh;
+export const InfoName = styled.div`
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--color-text);
+`
+
+export const InfoSub = styled.div`
+  font-size: 0.9rem;
+  opacity: 0.65;
+  color: var(--color-text);
+  margin-top: 2px;
+`
+
+export const EmptyAttachments = styled.div`
+  padding: 28px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-raised);
+  font-size: 0.9rem;
+`
+
+export const AttachmentsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+`
+
+export const AttachmentItem = styled.div`
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-  animation: slideUp 0.4s var(--transition-main);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
 
-  @keyframes slideUp {
-    from { transform: translateY(40px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+    transform: translateY(-1px);
+  }
+
+  svg {
+    opacity: 0.5;
   }
 `
 
-export const ModalHeader = styled.div`
-  padding: 24px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+export const ConfirmBanner = styled.div`
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  color: var(--color-danger);
+  font-weight: 500;
+  flex: 1;
+`
+
+// ─── Create Occurrence Wizard ──────────────────────────────────────────────
+
+export const StepWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`
+
+export const OptionItem = styled.div<{ $selected?: boolean }>`
+  padding: 14px 16px;
+  background: ${({ $selected }) =>
+    $selected ? 'rgba(59, 130, 246, 0.08)' : 'var(--color-surface)'};
+  border: 1px solid ${({ $selected }) =>
+    $selected ? 'var(--color-primary)' : 'var(--color-border-subtle)'};
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: ${({ $selected }) => ($selected ? '600' : '400')};
+  color: ${({ $selected }) =>
+    $selected ? 'var(--color-primary)' : 'var(--color-text)'};
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: ${({ $selected }) =>
+      $selected ? 'rgba(59, 130, 246, 0.12)' : 'var(--color-surface-raised)'};
+    border-color: ${({ $selected }) =>
+      $selected ? 'var(--color-primary)' : 'var(--color-border-strong)'};
+  }
+`
+
+export const TypeGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+`
+
+export const TypeOptionItem = styled(OptionItem)`
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+`
+
+export const InputRow = styled.div`
+  display: flex;
+  gap: 12px;
   align-items: flex-start;
 `
 
-export const ModalBody = styled.div`
-  padding: 24px;
-  overflow-y: auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-`
-
-export const ModalFooter = styled.div`
-  padding: 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  background: rgba(255, 255, 255, 0.3);
+export const SuggestionHint = styled.div`
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  opacity: 0.65;
 `
