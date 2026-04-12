@@ -16,3 +16,47 @@ export type TipoOcorrencia =
   | 'entrega'
   | 'visita'
   | 'outro'
+
+// ─── Occurrences Module ────────────────────────────────────────────────────
+
+export type OccurrenceStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CRITICAL'
+export type OccurrenceOrigin = 'AGENT' | 'OPERATOR' | 'QUALITY'
+
+export interface Occurrence {
+  id: string
+  type: string
+  resident: string
+  apartment?: string
+  condominium: string
+  status: OccurrenceStatus
+  origin: OccurrenceOrigin
+  createdAt: string
+  reason: string
+  description?: string
+  attachments: string[]
+}
+
+export type DeviceType = 'TAG' | 'TAG_VEHICLE' | 'GATE_CONTROL'
+
+export type DeviceStatus =
+  | 'REQUESTED'
+  | 'SEPARATING'
+  | 'SHIPPED'
+  | 'DELIVERED'
+  | 'ACTIVE'
+  | 'BLOCKED'
+  | 'LOST'
+  | 'RETURNED'
+
+export interface Device {
+  id: string
+  serial: string
+  type: DeviceType
+  residentName?: string
+  apartment?: string
+  condominium: string
+  status: DeviceStatus
+  requestedAt: string
+  estimatedDeliveryAt: string
+  slaDays: number
+}

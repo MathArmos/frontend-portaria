@@ -33,23 +33,23 @@ const variantStyles = {
     }
   `,
   secondary: css`
-    background: rgba(255, 255, 255, 0.6);
-    color: #334155;
-    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
 
     &:hover {
-      background: rgba(255, 255, 255, 0.9);
-      border-color: rgba(148, 163, 184, 0.7);
+      background: var(--color-surface-raised);
+      border-color: var(--color-border-strong);
     }
   `,
   ghost: css`
     background: transparent;
-    color: #64748b;
+    color: var(--color-text-muted);
     border: none;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.5);
-      color: #1e293b;
+      background: var(--color-hover-bg);
+      color: var(--color-text);
     }
   `,
   danger: css`
@@ -59,8 +59,20 @@ const variantStyles = {
     box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
 
     &:hover {
-      background: #dbceceff;
+      background: #dc2626;
       box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+      transform: translateY(-1px);
+    }
+  `,
+  success: css`
+    background: var(--color-success);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+
+    &:hover {
+      background: #059669;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
       transform: translateY(-1px);
     }
   `,
@@ -97,15 +109,15 @@ export const IconButton = styled.button<{ $active?: boolean }>`
   height: 40px;
   border-radius: var(--radius-full);
   border: none;
-  background: ${({ $active }) => ($active ? 'var(--color-primary)' : 'rgba(255,255,255,0.6)')};
-  color: ${({ $active }) => ($active ? '#ffffff' : '#475569')};
+  background: ${({ $active }) => ($active ? 'var(--color-primary)' : 'var(--color-surface)')};
+  color: ${({ $active }) => ($active ? '#ffffff' : 'var(--color-text-muted)')};
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.2s ease;
   position: relative;
 
   &:hover {
-    background: ${({ $active }) => ($active ? 'var(--color-primary-dark)' : '#ffffff')};
+    background: ${({ $active }) => ($active ? 'var(--color-primary-dark)' : 'var(--color-surface-raised)')};
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }

@@ -62,7 +62,7 @@ export const Label = styled.label<{ $size?: 'sm' | 'md'; $weight?: Weight }>`
   font-family: 'Outfit', sans-serif;
   font-size: ${({ $size = 'md' }) => ($size === 'sm' ? '12px' : '13px')};
   font-weight: ${({ $weight = 'medium' }) => weightMap[$weight]};
-  color: #475569;
+  color: var(--color-label);
   margin-bottom: 6px;
 `
 
@@ -72,7 +72,7 @@ export const Caption = styled.span<{ $color?: string }>`
   font-family: 'Outfit', sans-serif;
   font-size: 11px;
   font-weight: 400;
-  color: ${({ $color }) => $color ?? '#94a3b8'};
+  color: ${({ $color }) => $color ?? 'var(--color-text-subtle)'};
   letter-spacing: 0.02em;
 `
 

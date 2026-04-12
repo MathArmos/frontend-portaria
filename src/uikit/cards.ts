@@ -10,10 +10,10 @@ const roundedMap: Record<NonNullable<Rounded>, string> = {
 }
 
 export const Card = styled.div<{ $rounded?: Rounded; $padding?: number; $hoverable?: boolean }>`
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--card-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--card-border);
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.06),
     0 1px 4px rgba(0, 0, 0, 0.04);
@@ -55,5 +55,5 @@ export const CardFooter = styled.div`
   gap: 8px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  border-top: 1px solid var(--color-border-subtle);
 `

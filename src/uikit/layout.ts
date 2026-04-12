@@ -78,6 +78,6 @@ export const GlassPanel = styled.div<{ $rounded?: Rounded; $padding?: number }>`
 
 export const Divider = styled.hr`
   border: none;
-  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  border-top: 1px solid var(--color-border-subtle);
   margin: 0;
 `
