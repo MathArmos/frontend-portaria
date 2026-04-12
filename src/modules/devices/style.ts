@@ -1,0 +1,236 @@
+import styled, { keyframes } from 'styled-components'
+
+const outfit = "'Outfit', sans-serif"
+
+const fadeUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`
+
+export const PageWrapper = styled.div`
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 4rem 2.5rem;
+  font-family: ${outfit};
+  position: relative;
+  overflow-x: hidden;
+`
+
+export const HeaderSection = styled.header`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  animation: ${fadeUp} 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+`
+
+export const TitleGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+`
+
+export const Title = styled.h1`
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0;
+`
+
+export const FilterBar = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  animation: ${fadeUp} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+`
+
+export const FilterGroup = styled.div`
+  display: flex;
+  gap: 0.75rem;
+  background: var(--color-hover-bg);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+`
+
+export const PillFilter = styled.button<{ $active?: boolean }>`
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: ${({ $active }) => ($active ? 'var(--color-surface)' : 'transparent')};
+  color: ${({ $active }) => ($active ? 'var(--color-text)' : 'var(--color-text-muted)')};
+  border: none;
+  box-shadow: ${({ $active }) => ($active ? '0 4px 12px rgba(0, 0, 0, 0.05)' : 'none')};
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: var(--color-text);
+  }
+`
+
+export const ViewToggleGroup = styled.div`
+  display: flex;
+  gap: 4px;
+  background: var(--color-hover-bg);
+  padding: 4px;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+`
+
+export const ViewToggleButton = styled.button<{ $active?: boolean }>`
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: ${({ $active }) => ($active ? 'var(--color-surface)' : 'transparent')};
+  color: ${({ $active }) => ($active ? 'var(--color-text)' : 'var(--color-text-subtle)')};
+  border: none;
+  box-shadow: ${({ $active }) => ($active ? '0 2px 6px rgba(0, 0, 0, 0.05)' : 'none')};
+  cursor: pointer;
+  transition: all 0.2s ease;
+`
+
+export const DeviceGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  animation: ${fadeUp} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+`
+
+export const GlassCard = styled.div`
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 2rem;
+  padding: 1.75rem;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+    background: var(--color-surface-raised);
+  }
+`
+
+export const CardHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+`
+
+export const CardIconWrapper = styled.div`
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--color-border-subtle);
+`
+
+export const CardTitleGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+`
+
+export const CardTitle = styled.h3`
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+`
+
+export const StatusPill = styled.div<{ $active?: boolean }>`
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: ${({ $active }) =>
+    $active ? 'rgba(16, 185, 129, 0.12)' : 'var(--color-surface-raised)'};
+  color: ${({ $active }) =>
+    $active ? 'var(--color-success)' : 'var(--color-text-muted)'};
+`
+
+export const SettingsButton = styled.button`
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-icon);
+  border: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+`
+
+export const CardContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+`
+
+export const DataRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+
+  .label {
+    color: var(--color-text-muted);
+  }
+  .value {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+`
+
+export const MagicButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+`
