@@ -234,3 +234,113 @@ export const MagicButton = styled.button`
     transform: translateY(-1px);
   }
 `
+
+// ─── Wizard Specific Styles ────────────────────────────────────────────────
+
+export const slideLeft = keyframes`
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+`
+
+export const StepContainer = styled.div<{ $active: boolean }>`
+  display: ${({ $active }) => ($active ? 'flex' : 'none')};
+  flex-direction: column;
+  gap: 24px;
+  animation: ${slideLeft} 0.5s var(--transition-main) both;
+`
+
+export const WizardCloseBtn = styled.button`
+  position: absolute;
+  top: 40px;
+  right: 48px;
+  background: var(--color-hover-bg);
+  border: 1px solid var(--color-border-subtle);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--transition-main);
+  z-index: 100;
+
+  &:hover {
+    background: var(--color-surface);
+    transform: rotate(90deg);
+    border-color: var(--color-border-strong);
+  }
+`
+
+export const FormLabel = styled.label`
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  display: block;
+`
+
+export const TypeGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+`
+
+export const TypeCard = styled.div<{ $selected: boolean }>`
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid ${({ $selected }) => ($selected ? 'var(--color-primary)' : 'var(--color-border-subtle)')};
+  background: ${({ $selected }) => ($selected ? 'rgba(59, 130, 246, 0.05)' : 'var(--color-surface)')};
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s var(--transition-main);
+  text-align: center;
+
+  &:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  svg {
+    color: ${({ $selected }) => ($selected ? 'var(--color-primary)' : 'var(--color-icon)')};
+  }
+
+  span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: ${({ $selected }) => ($selected ? 'var(--color-text)' : 'var(--color-text-muted)')};
+  }
+`
+
+export const SuccessScreen = styled.div`
+  display: flex;
+  flex-direction: column;
+  items-center: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: 20px;
+  animation: ${slideLeft} 0.6s var(--transition-main) both;
+`
+
+export const SuccessIconCircle = styled.div`
+  width: 80px;
+  height: 80px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+  border-radius: 50%;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin-bottom: 12px;
+`
