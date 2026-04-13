@@ -2,171 +2,59 @@ import styled from 'styled-components'
 import { X, ArrowRight, ShieldBan, RefreshCcw, RotateCcw } from 'lucide-react'
 import { Device } from '../../../shared/types/domain'
 import { useAdvanceDeviceState } from '../../../shared/hooks/useDevices'
+import { 
+  DrawerOverlay, 
+  DrawerPanel, 
+  DrawerHeader, 
+  DrawerBody, 
+  DrawerFooter, 
+  DrawerBloom,
+  Heading,
+  Text,
+  TextMuted,
+  Badge,
+  Button,
+  IconButton
+} from '../../../uikit'
 
-const playfair = "'Playfair Display', serif"
+// ─── Local Styled Components ───────────────────────────────────────────────
 
-const Overlay = styled.div<{ $isOpen: boolean }>`
-  position: fixed;
-  inset: 0;
-  background: rgba(253, 251, 247, 0.4);
-  backdrop-filter: blur(8px);
-  z-index: 50;
-  opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
-  pointer-events: ${({ $isOpen }) => ($isOpen ? 'all' : 'none')};
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-`
-
-const PanelShell = styled.div<{ $isOpen: boolean }>`
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 520px;
-  background: #ffffff;
-  z-index: 60;
-  transform: ${({ $isOpen }) => ($isOpen ? 'translateX(0)' : 'translateX(100%)')};
-  opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: -20px 0 60px -10px rgba(0, 0, 0, 0.05);
-  border-left: 1px solid #1a1a1a;
-`
-
-const PanelCore = styled.div`
-  background: #ffffff;
-  height: 100%;
-  padding: 4rem 3rem;
+const MetaGrid = styled.div`
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
-  position: relative;
-  
-  /* Noise overlay on panel as well */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 50;
-    opacity: 0.02;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  }
-`
-
-const CloseButton = styled.button`
-  background: transparent;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1a1a1a;
-  cursor: pointer;
-  position: absolute;
-  top: 4rem;
-  right: 3rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 100;
-
-  &:hover {
-    border-color: #1a1a1a;
-    transform: rotate(90deg);
-  }
-`
-
-const SerialHeader = styled.h2`
-  font-family: ${playfair};
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  color: #1a1a1a;
-`
-
-const MetadataGrid = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-top: 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 20px;
+  margin-top: 32px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
 `
 
 const MetaItem = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
-  padding-bottom: 0.5rem;
-
-  label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-weight: 800;
-    color: #1a1a1a;
-    opacity: 0.4;
-  }
-  span {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1a1a1a;
+  align-items: center;
+  
+  .label-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 `
 
-const ActionSection = styled.div`
-  margin-top: 3rem;
+const ActionList = styled.div`
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 12px;
 `
 
-const MagneticActionBtn = styled.button<{ $variant?: 'danger' | 'ghost' }>`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 14px 14px 32px;
-  border-radius: 999px;
-  background: ${({ $variant }) => 
-    $variant === 'danger' ? '#fff5f5' : 
-    $variant === 'ghost' ? 'transparent' : '#1a1a1a'};
-  color: ${({ $variant }) => 
-    $variant === 'danger' ? '#c53030' : 
-    $variant === 'ghost' ? '#1a1a1a' : '#fff'};
-  border: ${({ $variant }) => 
-    $variant === 'danger' ? '1px solid #feb2b2' : 
-    '1px solid #1a1a1a'};
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &:hover {
-    transform: scale(0.98);
-    opacity: 0.9;
-  }
-
-  .icon-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    background: ${({ $variant }) => 
-      $variant === 'danger' ? 'rgba(197, 48, 48, 0.1)' : 
-      $variant === 'ghost' ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.1)'};
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  &:hover .icon-box {
-    transform: translateX(4px);
-  }
+const CloseButtonWrapper = styled.div`
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  z-index: 10;
 `
 
 interface Props {
@@ -196,80 +84,132 @@ export function DeviceDetailPanel({ device, onClose }: Props) {
     }
   }
 
-  if (!device) return <Overlay $isOpen={false} />
+  const canAdvance = device && ['REQUESTED', 'SEPARATING', 'SHIPPED', 'DELIVERED'].includes(device.status)
 
-  const canAdvance = ['REQUESTED', 'SEPARATING', 'SHIPPED', 'DELIVERED'].includes(device.status)
+  if (!device) return null
 
   return (
-    <>
-      <Overlay $isOpen={!!device} onClick={onClose} />
-      <PanelShell $isOpen={!!device}>
-        <PanelCore>
-          <CloseButton onClick={onClose}>
-            <X strokeWidth={1} size={22} />
-          </CloseButton>
+    <DrawerOverlay onClick={onClose}>
+      <DrawerPanel onClick={(e) => e.stopPropagation()} $width="520px">
+        <DrawerBloom />
+        
+        <CloseButtonWrapper>
+          <IconButton onClick={onClose}>
+            <X size={20} />
+          </IconButton>
+        </CloseButtonWrapper>
 
-          <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', fontWeight: 800, opacity: 0.4 }}>Detalhamento</div>
-          <SerialHeader>{device.serial}</SerialHeader>
-          <div style={{ color: '#1a1a1a', opacity: 0.6, fontSize: '0.85rem', fontWeight: 600 }}>Estado Atual: <span style={{ color: '#1a1a1a', fontWeight: 800 }}>{device.status}</span></div>
+          <DrawerHeader>
+            <TextMuted $size="sm" $weight="bold" style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Detalhamento do Dispositivo
+            </TextMuted>
+            <Heading $size="xl" $weight="bold">
+              {device.serial}
+            </Heading>
+            <div style={{ marginTop: '8px' }}>
+              <Badge $bg="var(--color-primary-dark)">
+                {device.status}
+              </Badge>
+            </div>
+          </DrawerHeader>
 
-          <MetadataGrid>
-            <MetaItem>
-              <label>Tipo</label>
-              <span>{device.type.replace('_', ' ')}</span>
-            </MetaItem>
-            <MetaItem>
-              <label>Morador</label>
-              <span>{device.residentName || 'N/A'}</span>
-            </MetaItem>
-            <MetaItem>
-              <label>Localização</label>
-              <span>{device.apartment} — {device.condominium}</span>
-            </MetaItem>
-            <MetaItem>
-              <label>Prazo Final (SLA)</label>
-              <span>{new Date(device.estimatedDeliveryAt).toLocaleDateString('pt-BR')} ({device.slaDays} dias)</span>
-            </MetaItem>
-          </MetadataGrid>
-
-          <ActionSection>
-            {canAdvance && (
-              <MagneticActionBtn onClick={handleAdvance} disabled={advanceStatus.isPending}>
-                Avançar Status
-                <div className="icon-box">
-                  <ArrowRight strokeWidth={1} size={18} />
+          <DrawerBody>
+            <MetaGrid>
+              <MetaItem>
+                <div className="label-group">
+                  <TextMuted $size="sm" $weight="semibold">Tipo</TextMuted>
+                  <Text $weight="bold">{device.type.replace('_', ' ')}</Text>
                 </div>
-              </MagneticActionBtn>
-            )}
+              </MetaItem>
 
-            {device.status === 'ACTIVE' && (
-              <>
-                <MagneticActionBtn $variant="danger" onClick={() => handleAction('BLOCKED')}>
-                  Bloquear Dispositivo
-                  <div className="icon-box">
-                    <ShieldBan strokeWidth={1} size={18} />
-                  </div>
-                </MagneticActionBtn>
-                <MagneticActionBtn $variant="ghost" onClick={() => handleAction('LOST')}>
-                  Marcar como Perdido
-                  <div className="icon-box">
-                    <RefreshCcw strokeWidth={1} size={18} />
-                  </div>
-                </MagneticActionBtn>
-              </>
-            )}
-
-            {['BLOCKED', 'LOST', 'ACTIVE'].includes(device.status) && (
-              <MagneticActionBtn $variant="ghost" onClick={() => handleAction('RETURNED')}>
-                Marcar como Devolvido
-                <div className="icon-box">
-                  <RotateCcw strokeWidth={1} size={18} />
+              <MetaItem>
+                <div className="label-group">
+                  <TextMuted $size="sm" $weight="semibold">Morador Responsável</TextMuted>
+                  <Text $weight="bold">{device.residentName || 'Não vinculado'}</Text>
                 </div>
-              </MagneticActionBtn>
-            )}
-          </ActionSection>
-        </PanelCore>
-      </PanelShell>
-    </>
+              </MetaItem>
+
+              <MetaItem>
+                <div className="label-group">
+                  <TextMuted $size="sm" $weight="semibold">Unidade / Condomínio</TextMuted>
+                  <Text $weight="bold">{device.apartment} — {device.condominium}</Text>
+                </div>
+              </MetaItem>
+
+              <MetaItem>
+                <div className="label-group">
+                  <TextMuted $size="sm" $weight="semibold">Prazo Final (SLA)</TextMuted>
+                  <Text $weight="bold">
+                    {new Date(device.estimatedDeliveryAt).toLocaleDateString('pt-BR')}
+                    <span style={{ opacity: 0.5, fontWeight: 400, marginLeft: '8px' }}>
+                      ({device.slaDays} dias)
+                    </span>
+                  </Text>
+                </div>
+              </MetaItem>
+            </MetaGrid>
+
+            <ActionList>
+              {canAdvance && (
+                <Button
+                  $fullWidth
+                  $size="lg"
+                  onClick={handleAdvance}
+                  disabled={advanceStatus.isPending}
+                >
+                  {advanceStatus.isPending ? 'Sincronizando...' : 'Avançar para Próximo Status'}
+                  <ArrowRight size={18} />
+                </Button>
+              )}
+
+              {device.status === 'ACTIVE' && (
+                <>
+                  <Button
+                    $variant="danger"
+                    $fullWidth
+                    $size="lg"
+                    onClick={() => handleAction('BLOCKED')}
+                    disabled={advanceStatus.isPending}
+                  >
+                    Bloquear Dispositivo
+                    <ShieldBan size={18} />
+                  </Button>
+
+                  <Button
+                    $variant="ghost"
+                    $fullWidth
+                    $size="lg"
+                    onClick={() => handleAction('LOST')}
+                    disabled={advanceStatus.isPending}
+                  >
+                    Marcar como Perdido
+                    <RefreshCcw size={18} />
+                  </Button>
+                </>
+              )}
+
+              {['BLOCKED', 'LOST', 'ACTIVE'].includes(device.status) && (
+                <Button
+                  $variant="secondary"
+                  $fullWidth
+                  $size="lg"
+                  onClick={() => handleAction('RETURNED')}
+                  disabled={advanceStatus.isPending}
+                >
+                  Registrar Devolução
+                  <RotateCcw size={18} />
+                </Button>
+              )}
+            </ActionList>
+          </DrawerBody>
+
+          <DrawerFooter>
+            <TextMuted $size="sm" $align="right" style={{ width: '100%' }}>
+              ID: {device.id}
+            </TextMuted>
+          </DrawerFooter>
+      </DrawerPanel>
+    </DrawerOverlay>
   )
 }
+
