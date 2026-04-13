@@ -6,18 +6,24 @@ import {
   HeaderActions,
   HeaderRight,
   FilterBar,
-  StyledSelect
+  StyledSelect,
+  ViewToggleGroup,
+  ViewToggleButton,
+  OccurrenceGrid
 } from './style'
+import { useState } from 'react'
 import { TextMuted } from '@/uikit'
 import { useOccurrences, OccurrenceStatus } from './hooks/useOccurrences'
 import OccurrenceList from './components/OccurrenceList'
+import OccurrenceCard from './components/OccurrenceCard'
 import OccurrenceDetails from './components/OccurrenceDetails'
 import CreateOccurrence from './components/CreateOccurrence'
 import { Button } from '@/uikit'
-import { Plus } from 'lucide-react'
+import { Plus, LayoutGrid, List } from 'lucide-react'
 
 const OccurrencesModule: React.FC = () => {
   const { occurrences, modals, filters, selectedOccurrence, actions } = useOccurrences()
+  const [viewMode, setViewMode] = useState<'LIST' | 'GRID'>('GRID')
 
   return (
     <ModuleWrapper>
@@ -75,15 +81,42 @@ const OccurrencesModule: React.FC = () => {
               <option value="IMAGE_REQUEST">Solicitação de imagem</option>
             </StyledSelect>
           </FilterBar>
+
+          <ViewToggleGroup>
+            <ViewToggleButton 
+              $active={viewMode === 'GRID'} 
+              onClick={() => setViewMode('GRID')}
+            >
+              <LayoutGrid size={18} />
+            </ViewToggleButton>
+            <ViewToggleButton 
+              $active={viewMode === 'LIST'} 
+              onClick={() => setViewMode('LIST')}
+            >
+              <List size={18} />
+            </ViewToggleButton>
+          </ViewToggleGroup>
         </HeaderRight>
       </HeaderActions>
 
-      <DoubleBezelContainer>
-        <InnerCore>
-          <OccurrenceList 
-            occurrences={occurrences} 
-            onSelect={(id) => modals.details.open(id)} 
-          />
+      <DoubleBezelContainer style={{ background: viewMode === 'GRID' ? 'transparent' : undefined, border: viewMode === 'GRID' ? 'none' : undefined, boxShadow: viewMode === 'GRID' ? 'none' : undefined, padding: viewMode === 'GRID' ? 0 : undefined }}>
+        <InnerCore style={{ background: viewMode === 'GRID' ? 'transparent' : undefined, border: viewMode === 'GRID' ? 'none' : undefined, padding: viewMode === 'GRID' ? 0 : undefined, minHeight: viewMode === 'GRID' ? 'auto' : undefined }}>
+          {viewMode === 'LIST' ? (
+            <OccurrenceList 
+              occurrences={occurrences} 
+              onSelect={(id) => modals.details.open(id)} 
+            />
+          ) : (
+            <OccurrenceGrid>
+              {occurrences.map((occ) => (
+                <OccurrenceCard 
+                  key={occ.id} 
+                  occurrence={occ} 
+                  onSelect={(id) => modals.details.open(id)} 
+                />
+              ))}
+            </OccurrenceGrid>
+          )}
         </InnerCore>
       </DoubleBezelContainer>
     </ModuleWrapper>

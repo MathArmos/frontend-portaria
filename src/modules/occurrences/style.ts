@@ -14,6 +14,157 @@ export const ModuleWrapper = styled.div`
   }
 `
 
+export const ViewToggleGroup = styled.div`
+  display: flex;
+  gap: 4px;
+  background: var(--color-hover-bg);
+  padding: 4px;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+`
+
+export const ViewToggleButton = styled.button<{ $active?: boolean }>`
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: ${({ $active }) => ($active ? 'var(--color-surface)' : 'transparent')};
+  color: ${({ $active }) => ($active ? 'var(--color-text)' : 'var(--color-text-subtle)')};
+  border: none;
+  box-shadow: ${({ $active }) => ($active ? '0 2px 6px rgba(0, 0, 0, 0.05)' : 'none')};
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--color-text);
+  }
+`
+
+export const OccurrenceGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding: 4px;
+`
+
+export const GlassCard = styled.div<{ $status: string }>`
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: ${({ $status }) => {
+      switch ($status) {
+        case 'OPEN':        return '#ef4444'
+        case 'IN_PROGRESS': return '#3b82f6'
+        case 'RESOLVED':    return '#10b981'
+        case 'CRITICAL':    return '#0f172a'
+        default:            return '#cbd5e1'
+      }
+    }};
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1);
+    background: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+  }
+`
+
+export const CardHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+`
+
+export const CardIconWrapper = styled.div`
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--color-border-subtle);
+`
+
+export const CardTitleGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+`
+
+export const CardTitle = styled.h3`
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+`
+
+export const CardContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+
+export const CardDescription = styled.p`
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`
+
+export const CardFooter = styled.div`
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+`
+
+export const DataRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+
+  .label {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+  .value {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+`
+
+
 export const DoubleBezelContainer = styled.div`
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
