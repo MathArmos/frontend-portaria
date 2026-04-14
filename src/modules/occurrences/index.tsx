@@ -11,7 +11,7 @@ import {
   ViewToggleButton,
   OccurrenceGrid
 } from './style'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { TextMuted } from '@/uikit'
 import { useOccurrences, OccurrenceStatus } from './hooks/useOccurrences'
 import OccurrenceList from './components/OccurrenceList'

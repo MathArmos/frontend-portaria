@@ -12,17 +12,17 @@ const Th = styled.th`
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #1a1a1a;
+  color: var(--color-text);
   opacity: 0.4;
   font-weight: 800;
-  border-bottom: 2px solid #1a1a1a;
+  border-bottom: 2px solid var(--color-border-subtle);
 `
 
 const Td = styled.td`
   padding: 1.25rem 1.5rem;
   font-size: 0.85rem;
-  color: #1a1a1a;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-subtle);
 `
 
 const Tr = styled.tr`
@@ -30,7 +30,7 @@ const Tr = styled.tr`
   cursor: pointer;
 
   &:hover {
-    background-color: #f1f5f9;
+    background-color: var(--color-hover-bg);
     transform: scale(1.001);
   }
 `
@@ -47,24 +47,24 @@ const StatusPill = styled.span<{ $status: DeviceStatus, $overdue?: boolean }>`
   
   background: ${({ $overdue, $status }) => 
     $overdue 
-      ? '#fff5f5' 
+      ? 'rgba(239, 68, 68, 0.1)' 
       : $status === 'ACTIVE' 
-      ? '#f0fff4' 
-      : '#f8f9fa'};
+      ? 'rgba(16, 185, 129, 0.1)' 
+      : 'var(--color-surface-hover)'};
       
   color: ${({ $overdue, $status }) => 
     $overdue 
-      ? '#c53030' 
+      ? 'var(--color-danger)' 
       : $status === 'ACTIVE' 
-      ? '#2f855a' 
-      : '#4a5568'};
+      ? 'var(--color-success)' 
+      : 'var(--color-text-muted)'};
       
   border: 1px solid ${({ $overdue, $status }) => 
     $overdue 
-      ? '#feb2b2' 
+      ? 'rgba(239, 68, 68, 0.2)' 
       : $status === 'ACTIVE' 
-      ? '#9ae6b4' 
-      : '#e2e8f0'};
+      ? 'rgba(16, 185, 129, 0.2)' 
+      : 'var(--color-border-subtle)'};
 `
 
 interface DeviceListTableProps {
@@ -103,7 +103,7 @@ export function DeviceListTable({ devices, onSelectDevice }: DeviceListTableProp
                 </Td>
                 <Td>
                   <span style={{ 
-                    color: isOverdue ? '#c53030' : 'inherit',
+                    color: isOverdue ? 'var(--color-danger)' : 'inherit',
                     fontWeight: isOverdue ? 800 : 400
                   }}>
                     {device.slaDays} {device.slaDays === 1 ? 'dia restante' : 'dias restantes'}

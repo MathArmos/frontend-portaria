@@ -15,7 +15,7 @@ import {
   Badge,
   Button,
   IconButton
-} from '../../../uikit'
+} from '@/uikit'
 
 // ─── Local Styled Components ───────────────────────────────────────────────
 
@@ -74,7 +74,7 @@ export function DeviceDetailPanel({ device, onClose }: Props) {
     else if (device.status === 'DELIVERED') nextStatus = 'ACTIVE'
 
     if (nextStatus !== device.status) {
-      advanceStatus.mutate({ id: device.id, status: nextStatus as any })
+      advanceStatus.mutate({ id: device.id, status: nextStatus })
     }
   }
 

@@ -323,7 +323,7 @@ export const TypeCard = styled.div<{ $selected: boolean }>`
 export const SuccessScreen = styled.div`
   display: flex;
   flex-direction: column;
-  items-center: center;
+  align-items: center;
   justify-content: center;
   height: 100%;
   text-align: center;
@@ -343,4 +343,15 @@ export const SuccessIconCircle = styled.div`
   justify-content: center;
   align-self: center;
   margin-bottom: 12px;
+`
+
+export const ListWrapper = styled.div`
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+  animation: ${fadeUp} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 `

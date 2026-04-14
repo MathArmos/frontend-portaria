@@ -11,7 +11,8 @@ import {
   PillFilter,
   ViewToggleGroup,
   ViewToggleButton,
-  DeviceGrid
+  DeviceGrid,
+  ListWrapper
 } from './style'
 import { DeviceCard } from './components/DeviceCard'
 import { DeviceListTable } from './components/DeviceListTable'
@@ -104,9 +105,9 @@ export default function DevicesPage() {
           ))}
         </DeviceGrid>
       ) : (
-        <div style={{ background: 'white', opacity: 0.9, borderRadius: '1.5rem', overflow: 'hidden', border: '1px solid rgba(0,0,0,0.05)' }}>
+        <ListWrapper>
           <DeviceListTable devices={filteredDevices || []} onSelectDevice={setSelectedDevice} />
-        </div>
+        </ListWrapper>
       )}
 
       <DeviceDetailPanel device={selectedDevice} onClose={() => setSelectedDevice(null)} />

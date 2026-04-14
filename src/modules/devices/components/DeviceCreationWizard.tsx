@@ -1,17 +1,20 @@
 import React, { useState } from 'react'
 import { X, ArrowRight, ArrowLeft, Check, Laptop, Tag, Smartphone } from 'lucide-react'
 import { useCreateDevice } from '../../../shared/hooks/useDevices'
+import { DeviceType } from '../../../shared/types/domain'
 import { 
   DrawerOverlay, 
   DrawerPanel, 
   DrawerHeader, 
   DrawerBody, 
   DrawerFooter, 
-  DrawerBloom 
-} from '@/uikit/overlays'
-import { Heading, TextMuted } from '@/uikit/typography'
-import { Button } from '@/uikit/buttons'
-import { Input, InputWrapper } from '@/uikit/inputs'
+  DrawerBloom,
+  Heading,
+  TextMuted,
+  Button,
+  Input,
+  InputWrapper
+} from '@/uikit'
 import { 
   StepContainer, 
   WizardCloseBtn, 
@@ -22,8 +25,6 @@ import {
   SuccessIconCircle 
 } from '../style'
 
-const playfair = "'Playfair Display', serif"
-
 interface Props {
   isOpen: boolean
   onClose: () => void
@@ -32,9 +33,16 @@ interface Props {
 export function DeviceCreationWizard({ isOpen, onClose }: Props) {
   const createDevice = useCreateDevice()
   const [step, setStep] = useState(1) // 1: Identify, 2: Allocate, 3: Success
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<{
+    serial: string;
+    type: DeviceType;
+    residentName: string;
+    apartment: string;
+    condominium: string;
+    slaDays: number;
+  }>({
     serial: '',
-    type: 'TAG', // 'TAG' | 'TAG_VEHICLE' | 'GATE_CONTROL'
+    type: 'TAG',
     residentName: '',
     apartment: '',
     condominium: '',
@@ -56,10 +64,7 @@ export function DeviceCreationWizard({ isOpen, onClose }: Props) {
       return
     }
 
-    createDevice.mutate({
-      ...form,
-      type: form.type as any
-    }, {
+    createDevice.mutate(form, {
       onSuccess: () => {
         setStep(3)
       }
@@ -78,7 +83,7 @@ export function DeviceCreationWizard({ isOpen, onClose }: Props) {
           <TextMuted style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', fontWeight: 800, color: 'var(--color-primary)' }}>
             Etapa {step < 3 ? step : 'Final'}
           </TextMuted>
-          <Heading style={{ fontFamily: playfair, fontSize: '2.25rem', fontWeight: 700 }}>
+          <Heading style={{ fontSize: '2.25rem', fontWeight: 700 }}>
             {step === 1 ? 'Identificar Gateway' : step === 2 ? 'Alocação & SLA' : 'Cadastro Realizado'}
           </Heading>
         </DrawerHeader>
