@@ -1,17 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { DashboardLayout } from '@/shared/components/layout/DashboardLayout';
-import { GlassPanel, Heading, TextMuted } from '@/uikit';
-
-// Placeholders for routes
-const DashboardHome = () => (
-  <GlassPanel style={{ minHeight: '400px' }}>
-    <Heading $size="lg">Visão Geral</Heading>
-    <TextMuted style={{ marginTop: '8px' }}>
-      Dá uma olhada nos dados principais da portaria.
-    </TextMuted>
-  </GlassPanel>
-);
+import { GlassPanel, Heading } from '@/uikit';
 
 const PagePlaceholder = ({ title }: { title: string }) => (
   <GlassPanel style={{ minHeight: '400px' }}>
@@ -22,13 +12,14 @@ const PagePlaceholder = ({ title }: { title: string }) => (
 const OccurrencesModule = lazy(() => import('@/modules/occurrences'));
 const DevicesModule = lazy(() => import('@/modules/devices'));
 const ResidentProfile = lazy(() => import('@/modules/quality/ResidentProfile'));
+const MetricsDashboard = lazy(() => import('@/modules/management/dashboard'));
 
 export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<DashboardLayout />}>
-          <Route index element={<DashboardHome />} />
+          <Route index element={<Suspense fallback={null}><MetricsDashboard /></Suspense>} />
           <Route path="agent" element={<PagePlaceholder title="Gestão de Agentes" />} />
           <Route path="acesso" element={<Suspense fallback={null}><DevicesModule /></Suspense>} />
           <Route path="ocorrencias" element={<Suspense fallback={null}><OccurrencesModule /></Suspense>} />
