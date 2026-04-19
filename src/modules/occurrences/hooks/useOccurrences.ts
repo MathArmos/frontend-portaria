@@ -8,47 +8,66 @@ export type { Occurrence }
 
 const MOCK_OCCURRENCES: Occurrence[] = [
   {
-    id: '1',
-    type: 'SEGURANÇA',
+    id: 'OC-2841',
+    type: 'solic-controle',
     resident: 'Fernanda Castelo',
-    apartment: '101',
-    condominium: 'Residencial Aurora',
+    apartment: '1207 · Bl B',
+    condominium: 'Residencial Aurora Park',
     status: 'OPEN',
     origin: 'AGENT',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-    reason: 'Portão aberto',
-    description: 'Moradora relatou portão da garagem aberto indevidamente.',
+    createdAt: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+    reason: 'Tag veicular extra',
+    description: 'Moradora solicitou tag adicional para a segunda vaga do edifício.',
     attachments: []
   },
   {
-    id: '2',
-    type: 'BLOQUEIO_EXCLUSAO',
+    id: 'OC-2840',
+    type: 'bloqueio-exclusao',
     resident: 'Rodrigo Menezes',
-    apartment: '502',
+    apartment: '502 · Bl A',
     condominium: 'Solar das Palmeiras',
     status: 'IN_PROGRESS',
     origin: 'OPERATOR',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-    reason: 'Mudança',
-    description: 'Solicitação de exclusão de tag por motivo de mudança.',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+    reason: 'Mudança definitiva',
+    description: 'Exclusão completa do cadastro por mudança; remover facial, tags e WhatsApp.',
     attachments: ['contrato.pdf']
   },
   {
-    id: '3',
-    type: 'TAG_REQUEST',
+    id: 'OC-2839',
+    type: 'barulho',
     resident: 'Camila Noronha',
     apartment: '304',
-    condominium: 'Residencial Aurora',
+    condominium: 'Edifício Horizonte',
     status: 'RESOLVED',
     origin: 'QUALITY',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-    reason: 'Nova tag veicular',
-    description: 'Solicitação de uma nova tag veicular para segunda vaga.',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString(),
+    reason: 'Som alto após 22h',
+    description: 'Terceira ocorrência do mesmo apto em 30 dias. Síndico notificado.',
+    attachments: []
+  },
+  {
+    id: 'OC-2837',
+    type: 'chamado-tecnico',
+    resident: '—',
+    apartment: '—',
+    condominium: 'Residencial Aurora Park',
+    status: 'OPEN',
+    origin: 'OPERATOR',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
+    reason: 'Facial portaria principal',
+    description: 'Equipamento de reconhecimento facial com falhas intermitentes desde ontem.',
     attachments: []
   }
 ]
 
 // ─── Hook ──────────────────────────────────────────────────────────────────
+
+export interface CreatePayload {
+  typeId: string
+  reason: string
+  values: Record<string, unknown>
+}
 
 export const useOccurrences = () => {
   const [occurrences, setOccurrences] = useState<Occurrence[]>(MOCK_OCCURRENCES)
@@ -56,6 +75,7 @@ export const useOccurrences = () => {
   const [filterType, setFilterType] = useState<string>('ALL')
   const [selectedOccurrenceId, setSelectedOccurrenceId] = useState<string | null>(null)
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+  const [justCreatedId, setJustCreatedId] = useState<string | null>(null)
 
   const filteredOccurrences = useMemo(() => {
     return occurrences.filter(occ => {
@@ -87,10 +107,38 @@ export const useOccurrences = () => {
     )
   }
 
+  const addFromPayload = (payload: CreatePayload): Occurrence => {
+    const nextNum = 2842 + (occurrences.length - MOCK_OCCURRENCES.length)
+    const v = payload.values
+    const pick = (k: string): string | undefined => {
+      const val = v[k]
+      return typeof val === 'string' ? val : undefined
+    }
+    const newOcc: Occurrence = {
+      id: `OC-${nextNum}`,
+      type: payload.typeId,
+      resident: pick('morador') ?? pick('solicitante') ?? pick('usuario') ?? '—',
+      apartment: pick('apt') ?? '—',
+      condominium: pick('condominio') ?? 'Residencial Aurora Park',
+      status: 'OPEN',
+      origin: 'OPERATOR',
+      createdAt: new Date().toISOString(),
+      reason: payload.reason,
+      description: pick('descricao') ?? pick('problema') ?? `Registrada via wizard — ${payload.reason}.`,
+      attachments: []
+    }
+    setOccurrences(prev => [newOcc, ...prev])
+    setJustCreatedId(newOcc.id)
+    window.setTimeout(() => setJustCreatedId(null), 1500)
+    return newOcc
+  }
+
   return {
     occurrences: filteredOccurrences,
+    allOccurrences: occurrences,
     selectedOccurrence,
     openStatusCount,
+    justCreatedId,
     filters: {
       status: filterStatus,
       type: filterType,
@@ -111,7 +159,8 @@ export const useOccurrences = () => {
     },
     actions: {
       assume: assumeOccurrence,
-      resolve: resolveOccurrence
+      resolve: resolveOccurrence,
+      addFromPayload
     }
   }
 }

@@ -100,39 +100,58 @@ export const SidebarWrapper = styled.aside`
 export const BrandArea = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 8px;
-  margin-bottom: 40px;
+  gap: 10px;
+  padding: 0 6px;
+  margin-bottom: 28px;
 `
 
-export const BrandLogo = styled.div`
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-full);
-  background: linear-gradient(to top right, var(--color-primary), #60a5fa);
+export const BrandMark = styled.div`
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-  color: #ffffff;
-  font-weight: 700;
+`
+
+export const BrandText = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+`
+
+export const BrandName = styled.span`
+  font-family: 'Fraunces', serif;
   font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--color-text);
+`
+
+export const BrandTagline = styled.span`
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--color-text-subtle);
 `
 
 export const NavMenu = styled.nav`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 `
 
 export const StyledNavLink = styled(NavLink)`
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--color-text-muted);
   text-decoration: none;
@@ -143,14 +162,15 @@ export const StyledNavLink = styled(NavLink)`
   }
 
   &.active {
-    background: var(--color-danger);
+    background: var(--color-primary);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
   }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.9;
   }
 `
 
@@ -159,10 +179,9 @@ export const SidebarBadge = styled.span`
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: var(--radius-full);
   margin-left: auto;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
 `
 
 export const SidebarFooter = styled.div`
@@ -178,17 +197,17 @@ export const FooterButton = styled.button<{ $danger?: boolean }>`
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
   border: none;
   background: transparent;
   color: ${({ $danger }) => ($danger ? 'var(--color-danger)' : 'var(--color-text-muted)')};
   font-weight: 500;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 12.5px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.15s, color 0.15s;
 
   &:hover {
     background: var(--color-hover-bg);
@@ -196,7 +215,8 @@ export const FooterButton = styled.button<{ $danger?: boolean }>`
   }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
+    opacity: 0.9;
   }
 `

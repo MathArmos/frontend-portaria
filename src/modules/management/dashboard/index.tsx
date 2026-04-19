@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { TrendingUp, TrendingDown } from 'lucide-react'
+import { memo, useMemo, useState } from 'react'
 import {
   DashboardWrapper,
   PageHeader,
@@ -11,34 +10,34 @@ import {
   PeriodPill,
   CondoSelect,
   SectionLabel,
-  KpiGrid,
-  KpiCardWrapper,
-  KpiCardTop,
-  KpiCardLabel,
+  KpiStrip,
+  KpiCell,
+  KpiTop,
+  KpiLabel,
   StatusDot,
-  KpiValue,
-  KpiCardMeta,
-  KpiTarget,
-  KpiTrend,
-  MiddleRow,
-  ChartBlock,
+  DisplayNum,
+  KpiMeta,
+  MonoSm,
+  Trend,
+  Block,
   BlockHeader,
   BlockTitle,
   ChartLegend,
   LegendItem,
   LegendLine,
-  RankingBlock,
+  MiddleRow,
   RankingColHeaders,
   RankingRow,
   RankingRank,
   RankingName,
   RankingCell,
   BottomRow,
-  DetailBlock,
+  BottomRight,
   DataTable,
   Th,
   Tr,
   Td,
+  TdMono,
   OccStatusBadge,
   TimeOpen,
   StatRow,
@@ -61,7 +60,7 @@ interface DailyMetric {
 }
 
 const MOCK_DAILY: DailyMetric[] = Array.from({ length: 30 }, (_, i) => {
-  const d = new Date(2026, 2, 14 + i) // Mar 14 → Apr 12
+  const d = new Date(2026, 2, 14 + i)
   const isWeekend = [0, 6].includes(d.getDay())
   return {
     label: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
@@ -110,11 +109,17 @@ const KPI_DATA: {
   trend: string
   trendPositive: boolean
 }[] = [
-  { label: 'Taxa de Resolução', value: '87%',   status: 'ok',       target: 'Meta: 85%',     trend: '+2,1%', trendPositive: true  },
-  { label: 'Uptime do Agente',  value: '99,8%', status: 'ok',       target: 'Meta: 99%',     trend: '+0,3%', trendPositive: true  },
-  { label: 'Filas com Erro',    value: '3',     status: 'warning',  target: 'Meta: 0 jobs',  trend: '+3',    trendPositive: false },
-  { label: 'Escalações Abertas',value: '7',     status: 'critical', target: 'Meta: 0',       trend: '+4',    trendPositive: false },
+  { label: 'Taxa de Resolução',  value: '87%',   status: 'ok',       target: 'Meta 85%',     trend: '+2,1%', trendPositive: true  },
+  { label: 'Uptime do Agente',   value: '99,8%', status: 'ok',       target: 'Meta 99%',     trend: '+0,3%', trendPositive: true  },
+  { label: 'Filas com Erro',     value: '3',     status: 'warning',  target: 'Meta 0 jobs',  trend: '+3',    trendPositive: false },
+  { label: 'Escalações Abertas', value: '7',     status: 'critical', target: 'Meta 0',       trend: '+4',    trendPositive: false },
 ]
+
+// ─── Isolated pulsing dot (memoized to avoid re-render cascade) ────────────
+
+const IsolatedStatusDot = memo(function IsolatedStatusDot({ status }: { status: MetricStatus }) {
+  return <StatusDot $status={status} />
+})
 
 // ─── SVG Line Chart ────────────────────────────────────────────────────────
 
@@ -149,24 +154,12 @@ function MetricChart({ data }: { data: DailyMetric[] }) {
   const rPath = smooth(rPts)
   const iArea = `${iPath} L ${iX(data.length - 1)},${PT + CH} L ${PL},${PT + CH} Z`
 
-  // X labels: first, last, weekly
   const xLabels = data
     .map((d, i) => ({ d, i }))
     .filter(({ i }) => i === 0 || i === data.length - 1 || i % 7 === 0)
 
-  // Left y labels (interactions)
-  const leftLabels = [minI, (minI + maxI) / 2, maxI]
-
-  // Right y labels (resolution %)
-  const rightLabels = [MIN_R, 85, MAX_R]
-
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      width="100%"
-      height={H}
-      style={{ overflow: 'visible' }}
-    >
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ overflow: 'visible' }}>
       <defs>
         <linearGradient id="ig" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%"   stopColor="var(--color-primary)" stopOpacity="0.18" />
@@ -174,7 +167,6 @@ function MetricChart({ data }: { data: DailyMetric[] }) {
         </linearGradient>
       </defs>
 
-      {/* Horizontal grid lines */}
       {[0, 0.25, 0.5, 0.75, 1].map(t => (
         <line
           key={t}
@@ -185,7 +177,6 @@ function MetricChart({ data }: { data: DailyMetric[] }) {
         />
       ))}
 
-      {/* 85% target reference */}
       <line
         x1={PL} y1={target85Y}
         x2={PL + CW} y2={target85Y}
@@ -195,16 +186,10 @@ function MetricChart({ data }: { data: DailyMetric[] }) {
         opacity="0.45"
       />
 
-      {/* Interaction area fill */}
       <path d={iArea} fill="url(#ig)" />
-
-      {/* Interaction line */}
       <path d={iPath} fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Resolution line */}
       <path d={rPath} fill="none" stroke="var(--color-success)" strokeWidth="1.5" strokeLinecap="round" />
 
-      {/* X-axis labels */}
       {xLabels.map(({ d, i }) => (
         <text
           key={i}
@@ -212,35 +197,33 @@ function MetricChart({ data }: { data: DailyMetric[] }) {
           textAnchor="middle"
           fontSize="10"
           fill="var(--color-text-subtle)"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="var(--font-mono)"
         >
           {d.label}
         </text>
       ))}
 
-      {/* Left y-axis (interactions) */}
-      {leftLabels.map((v, i) => (
+      {[minI, (minI + maxI) / 2, maxI].map((v, i) => (
         <text
           key={i}
           x={PL - 6} y={iY(v) + 4}
           textAnchor="end"
           fontSize="10"
           fill="var(--color-text-subtle)"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="var(--font-mono)"
         >
           {Math.round(v)}
         </text>
       ))}
 
-      {/* Right y-axis (resolution %) */}
-      {rightLabels.map((v, i) => (
+      {[MIN_R, 85, MAX_R].map((v, i) => (
         <text
           key={i}
           x={PL + CW + 6} y={rY(v) + 4}
           textAnchor="start"
           fontSize="10"
           fill="var(--color-text-subtle)"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="var(--font-mono)"
         >
           {v}%
         </text>
@@ -257,38 +240,51 @@ export default function MetricsDashboard() {
 
   const isAllCondos = condo === 'all'
 
-  // Filter chart data by period
-  const chartData =
+  const chartData = useMemo(() =>
     period === 'today'
       ? MOCK_DAILY.slice(-1)
       : period === '7d'
       ? MOCK_DAILY.slice(-7)
-      : MOCK_DAILY
+      : MOCK_DAILY,
+    [period]
+  )
 
   const periodLabel =
     period === 'today' ? 'Hoje' : period === '7d' ? 'Últimos 7 dias' : 'Últimos 30 dias'
 
+  const condoLabel = isAllCondos
+    ? 'Todos os condomínios'
+    : MOCK_CONDOMINIUMS.find(c => c.name === condo)?.name ?? condo
+
   return (
     <DashboardWrapper>
+
       {/* ── Header ── */}
       <PageHeader>
         <TitleBlock>
           <PageTitle>Métricas</PageTitle>
-          <PageSubtitle>
-            {isAllCondos ? 'Todos os condomínios' : MOCK_CONDOMINIUMS.find(c => c.name === condo)?.name} · {periodLabel}
-          </PageSubtitle>
+          <PageSubtitle>{condoLabel} · {periodLabel}</PageSubtitle>
         </TitleBlock>
 
         <HeaderControls>
-          <PeriodGroup>
+          <PeriodGroup role="group" aria-label="Período">
             {(['today', '7d', '30d'] as Period[]).map(p => (
-              <PeriodPill key={p} $active={period === p} onClick={() => setPeriod(p)}>
+              <PeriodPill
+                key={p}
+                $active={period === p}
+                aria-pressed={period === p}
+                onClick={() => setPeriod(p)}
+              >
                 {p === 'today' ? 'Hoje' : p === '7d' ? '7 dias' : '30 dias'}
               </PeriodPill>
             ))}
           </PeriodGroup>
 
-          <CondoSelect value={condo} onChange={e => setCondo(e.target.value)}>
+          <CondoSelect
+            value={condo}
+            aria-label="Filtrar por condomínio"
+            onChange={e => setCondo(e.target.value)}
+          >
             <option value="all">Todos os condomínios</option>
             {MOCK_CONDOMINIUMS.map(c => (
               <option key={c.name} value={c.name}>{c.name}</option>
@@ -299,32 +295,28 @@ export default function MetricsDashboard() {
 
       {/* ── Layer 1: Health KPIs ── */}
       <SectionLabel>Saúde do sistema</SectionLabel>
-      <KpiGrid>
+      <KpiStrip>
         {KPI_DATA.map(kpi => (
-          <KpiCardWrapper key={kpi.label} $status={kpi.status}>
-            <KpiCardTop>
-              <KpiCardLabel>{kpi.label}</KpiCardLabel>
-              <StatusDot $status={kpi.status} />
-            </KpiCardTop>
-            <KpiValue>{kpi.value}</KpiValue>
-            <KpiCardMeta>
-              <KpiTarget>{kpi.target}</KpiTarget>
-              <KpiTrend $positive={kpi.trendPositive}>
-                {kpi.trendPositive
-                  ? <TrendingUp size={11} />
-                  : <TrendingDown size={11} />}
-                {kpi.trend}
-              </KpiTrend>
-            </KpiCardMeta>
-          </KpiCardWrapper>
+          <KpiCell key={kpi.label} $status={kpi.status}>
+            <KpiTop>
+              <KpiLabel>{kpi.label}</KpiLabel>
+              <IsolatedStatusDot status={kpi.status} />
+            </KpiTop>
+            <DisplayNum>{kpi.value}</DisplayNum>
+            <KpiMeta>
+              <MonoSm>{kpi.target}</MonoSm>
+              <Trend $positive={kpi.trendPositive}>
+                {kpi.trendPositive ? '▲' : '▼'} {kpi.trend}
+              </Trend>
+            </KpiMeta>
+          </KpiCell>
         ))}
-      </KpiGrid>
+      </KpiStrip>
 
       {/* ── Layer 2: Performance ── */}
       <SectionLabel>Desempenho do período</SectionLabel>
       <MiddleRow>
-        {/* Chart */}
-        <ChartBlock>
+        <Block>
           <BlockHeader>
             <BlockTitle>Volume de interações</BlockTitle>
             <ChartLegend>
@@ -343,10 +335,9 @@ export default function MetricsDashboard() {
             </ChartLegend>
           </BlockHeader>
           <MetricChart data={chartData} />
-        </ChartBlock>
+        </Block>
 
-        {/* Ranking or Relative Position */}
-        <RankingBlock>
+        <Block>
           <BlockHeader>
             <BlockTitle>
               {isAllCondos ? 'Ranking por volume' : 'Posição relativa'}
@@ -356,9 +347,9 @@ export default function MetricsDashboard() {
           <RankingColHeaders>
             <span>#</span>
             <span>Condomínio</span>
-            <span style={{ textAlign: 'right' }}>Interact.</span>
-            <span style={{ textAlign: 'right' }}>Exemplo.</span>
-            <span style={{ textAlign: 'right' }}>Escal.</span>
+            <span style={{ textAlign: 'right' }}>Inter.</span>
+            <span style={{ textAlign: 'right' }}>Resol.</span>
+            <span style={{ textAlign: 'right' }}>Esc.</span>
           </RankingColHeaders>
 
           {(isAllCondos
@@ -369,22 +360,17 @@ export default function MetricsDashboard() {
               <RankingRank>{i + 1}</RankingRank>
               <RankingName>{c.name}</RankingName>
               <RankingCell>{c.interactions}</RankingCell>
-              <RankingCell $alert={c.resolutionRate < 70}>
-                {c.resolutionRate}%
-              </RankingCell>
-              <RankingCell $alert={c.escalations > 3}>
-                {c.escalations}
-              </RankingCell>
+              <RankingCell $alert={c.resolutionRate < 70}>{c.resolutionRate}%</RankingCell>
+              <RankingCell $alert={c.escalations > 3}>{c.escalations}</RankingCell>
             </RankingRow>
           ))}
-        </RankingBlock>
+        </Block>
       </MiddleRow>
 
       {/* ── Layer 3: Operational detail ── */}
       <SectionLabel>Detalhes operacionais</SectionLabel>
       <BottomRow>
-        {/* Open occurrences */}
-        <DetailBlock>
+        <Block>
           <BlockTitle style={{ marginBottom: 16 }}>Ocorrências abertas</BlockTitle>
           <DataTable>
             <thead>
@@ -399,13 +385,9 @@ export default function MetricsDashboard() {
             <tbody>
               {MOCK_OCCURRENCES.map(occ => (
                 <Tr key={occ.id}>
-                  <Td style={{ color: 'var(--color-text-muted)', fontSize: 12 }}>{occ.id}</Td>
+                  <TdMono>{occ.id}</TdMono>
                   <Td>{occ.category}</Td>
-                  {isAllCondos && (
-                    <Td style={{ color: 'var(--color-text-muted)', fontSize: 12 }}>
-                      {occ.condominium}
-                    </Td>
-                  )}
+                  {isAllCondos && <TdMono>{occ.condominium}</TdMono>}
                   <Td>
                     <OccStatusBadge $status={occ.status}>
                       {occ.status === 'OPEN' ? 'Aberta' : 'Em andamento'}
@@ -418,49 +400,38 @@ export default function MetricsDashboard() {
               ))}
             </tbody>
           </DataTable>
-        </DetailBlock>
+        </Block>
 
-        {/* Access control */}
-        <DetailBlock>
-          <BlockTitle style={{ marginBottom: 4 }}>Controle de acesso</BlockTitle>
-          <StatRow>
-            <StatLabel>Acessos hoje</StatLabel>
-            <StatValue>47</StatValue>
-          </StatRow>
-          <StatRow>
-            <StatLabel>Visitantes fixos</StatLabel>
-            <StatValue>156</StatValue>
-          </StatRow>
-          <StatRow>
-            <StatLabel>Bloqueios ativos</StatLabel>
-            <StatValue $variant="danger">2</StatValue>
-          </StatRow>
-          <StatRow>
-            <StatLabel>Falhas de reconhecimento</StatLabel>
-            <StatValue $variant="warning">8</StatValue>
-          </StatRow>
-        </DetailBlock>
+        <BottomRight>
+          <Block>
+            <BlockTitle style={{ marginBottom: 4 }}>Controle de acesso</BlockTitle>
+            <StatRow><StatLabel>Acessos hoje</StatLabel><StatValue>47</StatValue></StatRow>
+            <StatRow><StatLabel>Visitantes fixos</StatLabel><StatValue>156</StatValue></StatRow>
+            <StatRow><StatLabel>Bloqueios ativos</StatLabel><StatValue $variant="danger">2</StatValue></StatRow>
+            <StatRow><StatLabel>Falhas de reconhecimento</StatLabel><StatValue $variant="warning">8</StatValue></StatRow>
+          </Block>
 
-        {/* ROI */}
-        <DetailBlock>
-          <BlockTitle style={{ marginBottom: 4 }}>ROI estimado</BlockTitle>
-          <RoiRow>
-            <RoiValue>312h</RoiValue>
-            <RoiLabel>Horas de porteiro economizadas</RoiLabel>
-            <RoiNote>no período selecionado</RoiNote>
-          </RoiRow>
-          <RoiRow>
-            <RoiValue>R$ 0,18</RoiValue>
-            <RoiLabel>Custo por interação</RoiLabel>
-            <RoiNote>tokens + infraestrutura</RoiNote>
-          </RoiRow>
-          <RoiRow>
-            <RoiValue>R$ 214,50</RoiValue>
-            <RoiLabel>Custo total de tokens</RoiLabel>
-            <RoiNote>GPT-4o — 1.570 conversas</RoiNote>
-          </RoiRow>
-        </DetailBlock>
+          <Block>
+            <BlockTitle style={{ marginBottom: 4 }}>ROI estimado</BlockTitle>
+            <RoiRow>
+              <RoiValue>312h</RoiValue>
+              <RoiLabel>Horas de porteiro economizadas</RoiLabel>
+              <RoiNote>no período selecionado</RoiNote>
+            </RoiRow>
+            <RoiRow>
+              <RoiValue>R$ 0,18</RoiValue>
+              <RoiLabel>Custo por interação</RoiLabel>
+              <RoiNote>tokens + infraestrutura</RoiNote>
+            </RoiRow>
+            <RoiRow>
+              <RoiValue>R$ 214,50</RoiValue>
+              <RoiLabel>Custo total de tokens</RoiLabel>
+              <RoiNote>GPT-4o — 1.570 conversas</RoiNote>
+            </RoiRow>
+          </Block>
+        </BottomRight>
       </BottomRow>
+
     </DashboardWrapper>
   )
 }

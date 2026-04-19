@@ -1,9 +1,11 @@
-import { LayoutDashboard, Users, ShieldAlert, HelpCircle, LogOut, AlertTriangle } from 'lucide-react';
-import { Heading } from '@/uikit';
+import { LayoutDashboard, Users, ShieldAlert, AlertTriangle, HelpCircle, LogOut } from 'lucide-react';
 import {
   SidebarWrapper,
   BrandArea,
-  BrandLogo,
+  BrandMark,
+  BrandText,
+  BrandName,
+  BrandTagline,
   NavMenu,
   StyledNavLink,
   SidebarBadge,
@@ -12,28 +14,43 @@ import {
 } from './style';
 
 const navItems = [
-  { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
-  { name: 'Agent', icon: Users, path: '/agent' },
-  { name: 'Acesso', icon: ShieldAlert, path: '/acesso' },
-  { name: 'Ocorrências', icon: AlertTriangle, path: '/ocorrencias' },
+  { name: 'Dashboard',   icon: LayoutDashboard, path: '/' },
+  { name: 'Agent',       icon: Users,            path: '/agent' },
+  { name: 'Acesso',      icon: ShieldAlert,      path: '/acesso' },
+  { name: 'Ocorrências', icon: AlertTriangle,    path: '/ocorrencias' },
 ];
+
+function AetherisLogo() {
+  return (
+    <svg viewBox="0 0 120 120" width="32" height="32" aria-hidden="true">
+      <path
+        d="M 30 92 L 30 52 A 30 30 0 0 1 90 52 L 90 92"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="10"
+        strokeLinecap="square"
+      />
+      <circle cx="60" cy="62" r="6" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function Sidebar() {
   return (
     <SidebarWrapper>
-      {/* Brand Logo */}
       <BrandArea>
-        <BrandLogo>P</BrandLogo>
-        <Heading $size="md" $weight="bold">Portaria</Heading>
+        <BrandMark>
+          <AetherisLogo />
+        </BrandMark>
+        <BrandText>
+          <BrandName>Aetheris</BrandName>
+          <BrandTagline>guardian agent</BrandTagline>
+        </BrandText>
       </BrandArea>
 
-      {/* Main Navigation */}
       <NavMenu>
         {navItems.map((item) => (
-          <StyledNavLink
-            key={item.name}
-            to={item.path}
-          >
+          <StyledNavLink key={item.name} to={item.path}>
             <item.icon />
             <span>{item.name}</span>
             {item.name === 'Ocorrências' && <SidebarBadge>3</SidebarBadge>}
@@ -41,7 +58,6 @@ export function Sidebar() {
         ))}
       </NavMenu>
 
-      {/* Bottom Footer Links */}
       <SidebarFooter>
         <FooterButton>
           <HelpCircle />

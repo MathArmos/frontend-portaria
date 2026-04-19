@@ -26,30 +26,40 @@ import type { Occurrence } from '@/shared/types/domain'
 interface OccurrenceCardProps {
   occurrence: Occurrence
   onSelect: (id: string) => void
+  justCreated?: boolean
 }
 
-export const OccurrenceCard: React.FC<OccurrenceCardProps> = ({ occurrence, onSelect }) => {
+export const OccurrenceCard: React.FC<OccurrenceCardProps> = ({ occurrence, onSelect, justCreated }) => {
   const getIcon = (type: string) => {
-    switch (type.toUpperCase()) {
-      case 'SEGURANÇA':
-        return <Siren size={20} strokeWidth={1.5} />
-      case 'BLOQUEIO_EXCLUSAO':
-        return <Lock size={20} strokeWidth={1.5} />
+    switch (type) {
+      case 'solic-controle':
+      case 'solic-tag':
       case 'TAG_REQUEST':
         return <Nfc size={20} strokeWidth={1.5} />
+      case 'prob-controle':
+      case 'prob-tag':
+        return <Hammer size={20} strokeWidth={1.5} />
+      case 'bloqueio-exclusao':
+      case 'BLOQUEIO_EXCLUSAO':
+        return <Lock size={20} strokeWidth={1.5} />
+      case 'barulho':
       case 'BARULHO':
         return <VolumeX size={20} strokeWidth={1.5} />
+      case 'chamado-tecnico':
       case 'MANUTENÇÃO':
         return <Hammer size={20} strokeWidth={1.5} />
+      case 'imagens':
       case 'IMAGE_REQUEST':
         return <Eye size={20} strokeWidth={1.5} />
+      case 'SEGURANÇA':
+        return <Siren size={20} strokeWidth={1.5} />
       default:
         return <HelpCircle size={20} strokeWidth={1.5} />
     }
   }
 
   return (
-    <GlassCard $status={occurrence.status} onClick={() => onSelect(occurrence.id)}>
+    <GlassCard $status={occurrence.status} $justCreated={justCreated} onClick={() => onSelect(occurrence.id)}>
       <CardHeader>
         <CardTitleGroup>
           <CardIconWrapper>

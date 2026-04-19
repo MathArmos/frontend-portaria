@@ -49,7 +49,7 @@ export const OccurrenceGrid = styled.div`
   padding: 4px;
 `
 
-export const GlassCard = styled.div<{ $status: string }>`
+export const GlassCard = styled.div<{ $status: string; $justCreated?: boolean }>`
   background: var(--card-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -88,6 +88,31 @@ export const GlassCard = styled.div<{ $status: string }>`
     background: var(--color-surface-raised);
     border-color: var(--color-border-strong);
   }
+
+  ${({ $justCreated }) =>
+    $justCreated &&
+    `animation: newCard 0.9s cubic-bezier(0.32, 0.72, 0, 1) both;`}
+
+  @keyframes newCard {
+    0%   { opacity: 0; transform: scale(0.94); box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.25); }
+    60%  { opacity: 1; transform: scale(1.02); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+    100% { opacity: 1; transform: scale(1); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); }
+  }
+`
+
+export const CardGridCell = styled.div<{ $i: number }>`
+  animation: cardFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: ${({ $i }) => $i * 60}ms;
+
+  @keyframes cardFadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+`
+
+export const OpenCounter = styled.b`
+  color: var(--color-danger);
+  font-weight: 700;
 `
 
 export const CardHeader = styled.div`
