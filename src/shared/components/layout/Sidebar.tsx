@@ -1,4 +1,6 @@
 import { LayoutDashboard, Users, ShieldAlert, AlertTriangle, HelpCircle, LogOut } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '@/store/auth';
 import {
   SidebarWrapper,
   BrandArea,
@@ -36,6 +38,14 @@ function AetherisLogo() {
 }
 
 export function Sidebar() {
+  const logout = useAuthStore((s) => s.logout);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
   return (
     <SidebarWrapper>
       <BrandArea>
@@ -63,7 +73,7 @@ export function Sidebar() {
           <HelpCircle />
           <span>Help</span>
         </FooterButton>
-        <FooterButton $danger>
+        <FooterButton $danger onClick={handleLogout}>
           <LogOut />
           <span>Log Out</span>
         </FooterButton>
