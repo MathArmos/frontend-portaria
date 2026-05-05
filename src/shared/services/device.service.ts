@@ -1,50 +1,77 @@
+import { api } from './api'
 import { Device, DeviceStatus } from '../types/domain'
 
-// Mock Data para fins de apresentação high-end (WOW effect)
-let mockDevices: Device[] = [
-  { id: '1', serial: 'TAG-10023', type: 'TAG_VEHICLE', residentName: 'João Silva', apartment: '101A', condominium: 'Villa Rica', status: 'REQUESTED', requestedAt: '2026-04-10T10:00:00Z', estimatedDeliveryAt: '2026-04-12T10:00:00Z', slaDays: 2 },
-  { id: '2', serial: 'GC-508', type: 'GATE_CONTROL', residentName: 'Maria Silva', apartment: '102B', condominium: 'Villa Rica', status: 'SEPARATING', requestedAt: '2026-04-09T08:00:00Z', estimatedDeliveryAt: '2026-04-10T08:00:00Z', slaDays: 1 }, 
-  { id: '3', serial: 'TAG-9099', type: 'TAG', residentName: 'Carlos Dutra', apartment: '50A', condominium: 'Villa Rica', status: 'ACTIVE', requestedAt: '2026-03-01T10:00:00Z', estimatedDeliveryAt: '2026-03-03T10:00:00Z', slaDays: 3 },
-  { id: '4', serial: 'TAG-4022', type: 'TAG', residentName: 'Ana Souza', apartment: '20C', condominium: 'Jardins', status: 'SHIPPED', requestedAt: '2026-04-11T12:00:00Z', estimatedDeliveryAt: '2026-04-13T12:00:00Z', slaDays: 2 }
-]
+interface BackendDevice {
+  id: string
+  serial: string
+  type: Device['type']
+  status: DeviceStatus
+  deliverySLADays: number
+  requestedAt: string
+  estimatedDeliveryAt: string
+  beneficiaryName?: string | null
+  residentId: string
+  condominiumId: string
+  apartmentId: string
+}
+
+function mapDevice(d: BackendDevice): Device {
+  return {
+    id: d.id,
+    serial: d.serial,
+    type: d.type,
+    status: d.status,
+    slaDays: d.deliverySLADays,
+    requestedAt: d.requestedAt,
+    estimatedDeliveryAt: d.estimatedDeliveryAt,
+    residentName: d.beneficiaryName ?? undefined,
+    apartment: d.apartmentId,
+    condominium: d.condominiumId,
+  }
+}
+
+// Routes target status to the correct backend endpoint
+const STATUS_ENDPOINT: Partial<Record<DeviceStatus, string>> = {
+  SEPARATING: 'advance',
+  SHIPPED:    'advance',
+  DELIVERED:  'advance',
+  ACTIVE:     'activate',
+  BLOCKED:    'block',
+  LOST:       'lost',
+  RETURNED:   'returned',
+}
 
 export const deviceService = {
-  getDevices: async (_filters?: any): Promise<Device[]> => {
-    return new Promise(resolve => setTimeout(() => resolve([...mockDevices]), 600))
-  },
-  
-  getDeviceById: async (id: string): Promise<Device> => {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        const d = mockDevices.find(d => d.id === id)
-        if (d) resolve(d)
-        else reject(new Error('Device not found'))
-      }, 400)
-    })
+  getDevices: async (): Promise<Device[]> => {
+    const { data } = await api.get<BackendDevice[]>('/devices')
+    return data.map(mapDevice)
   },
 
+  getDeviceById: async (id: string): Promise<Device> => {
+    const { data } = await api.get<BackendDevice>(`/devices/${id}`)
+    return mapDevice(data)
+  },
+
+  // TODO: wizard needs to collect residentId, condominiumId, apartmentId (UUIDs).
+  // Kept as mock until the creation form is updated.
   createDevice: async (payload: Omit<Device, 'id' | 'requestedAt' | 'estimatedDeliveryAt' | 'status'>): Promise<Device> => {
     return new Promise(resolve => {
       setTimeout(() => {
-        const newDevice: Device = {
+        resolve({
           ...payload,
           id: Math.random().toString(36).substring(7),
           status: 'REQUESTED',
           requestedAt: new Date().toISOString(),
-          estimatedDeliveryAt: new Date(Date.now() + payload.slaDays * 86400000).toISOString()
-        }
-        mockDevices = [newDevice, ...mockDevices]
-        resolve(newDevice)
+          estimatedDeliveryAt: new Date(Date.now() + payload.slaDays * 86400000).toISOString(),
+        })
       }, 800)
     })
   },
 
-  advanceStatus: async (id: string, newStatus: DeviceStatus): Promise<Device> => {
-    return new Promise(resolve => {
-      setTimeout(() => {
-        mockDevices = mockDevices.map(d => d.id === id ? { ...d, status: newStatus } : d)
-        resolve(mockDevices.find(d => d.id === id)!)
-      }, 600)
-    })
-  }
+  advanceStatus: async (id: string, targetStatus: DeviceStatus): Promise<Device> => {
+    const endpoint = STATUS_ENDPOINT[targetStatus]
+    if (!endpoint) throw new Error(`No endpoint mapped for status ${targetStatus}`)
+    const { data } = await api.patch<BackendDevice>(`/devices/${id}/${endpoint}`)
+    return mapDevice(data)
+  },
 }
