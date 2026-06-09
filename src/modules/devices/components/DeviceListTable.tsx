@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { Device, DeviceStatus } from '../../../shared/types/domain'
+import { DEVICE_TYPE_LABELS, pseudoSerial } from '../deviceLabels'
 
 const Table = styled.table`
   width: 100%;
@@ -74,7 +75,7 @@ interface DeviceListTableProps {
 
 export function DeviceListTable({ devices, onSelectDevice }: DeviceListTableProps) {
   return (
-    <div style={{ overflowX: 'auto' }}>
+    <div style={{ overflowX: 'hidden' }}>
       <Table>
         <thead>
           <tr>
@@ -92,8 +93,8 @@ export function DeviceListTable({ devices, onSelectDevice }: DeviceListTableProp
             
             return (
               <Tr key={device.id} onClick={() => onSelectDevice(device)}>
-                <Td style={{ fontWeight: 700, fontSize: '0.9rem' }}>{device.serial}</Td>
-                <Td>{device.type.replace('_', ' ')}</Td>
+                <Td style={{ fontWeight: 700, fontSize: '0.9rem' }}>{pseudoSerial(device.id)}</Td>
+                <Td>{DEVICE_TYPE_LABELS[device.type]}</Td>
                 <Td style={{ fontWeight: 600 }}>{device.residentName}</Td>
                 <Td style={{ opacity: 0.6 }}>{device.apartment} — {device.condominium}</Td>
                 <Td>

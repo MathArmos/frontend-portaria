@@ -1,5 +1,6 @@
 import { Settings, Laptop, Tag, Smartphone } from 'lucide-react'
 import { Device, DeviceType } from '../../../shared/types/domain'
+import { DEVICE_TYPE_LABELS, pseudoSerial } from '../deviceLabels'
 import { 
   GlassCard, 
   CardHeader, 
@@ -42,7 +43,7 @@ export function DeviceCard({ device, onSelect }: DeviceCardProps) {
           </CardIconWrapper>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <CardTitle>{device.serial}</CardTitle>
+              <CardTitle>{DEVICE_TYPE_LABELS[device.type]}</CardTitle>
               <StatusPill $active={isConnected}>
                 {isConnected ? 'Conectado' : 'Desconectado'}
               </StatusPill>
@@ -60,8 +61,8 @@ export function DeviceCard({ device, onSelect }: DeviceCardProps) {
 
       <CardContent>
         <DataRow>
-          <span className="label">Device ID</span>
-          <span className="value">{device.id.slice(0, 16).toUpperCase()}</span>
+          <span className="label">Serial</span>
+          <span className="value">{pseudoSerial(device.id)}</span>
         </DataRow>
         <DataRow>
           <span className="label">Condomínio</span>

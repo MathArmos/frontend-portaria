@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import { X, ArrowRight, ShieldBan, RefreshCcw, RotateCcw } from 'lucide-react'
 import { Device } from '../../../shared/types/domain'
+import { DEVICE_TYPE_LABELS, pseudoSerial } from '../deviceLabels'
 import { useAdvanceDeviceState } from '../../../shared/hooks/useDevices'
 import { 
   DrawerOverlay, 
@@ -104,7 +105,7 @@ export function DeviceDetailPanel({ device, onClose }: Props) {
               Detalhamento do Dispositivo
             </TextMuted>
             <Heading $size="xl" $weight="bold">
-              {device.serial}
+              {DEVICE_TYPE_LABELS[device.type]}
             </Heading>
             <div style={{ marginTop: '8px' }}>
               <Badge $bg="var(--color-primary-dark)">
@@ -117,8 +118,8 @@ export function DeviceDetailPanel({ device, onClose }: Props) {
             <MetaGrid>
               <MetaItem>
                 <div className="label-group">
-                  <TextMuted $size="sm" $weight="semibold">Tipo</TextMuted>
-                  <Text $weight="bold">{device.type.replace('_', ' ')}</Text>
+                  <TextMuted $size="sm" $weight="semibold">Serial</TextMuted>
+                  <Text $weight="bold">{pseudoSerial(device.id)}</Text>
                 </div>
               </MetaItem>
 
