@@ -16,5 +16,19 @@ export default tseslint.config(
       globals: globals.browser,
     },
   },
+  // react-refresh/only-export-components: downgraded to warn — createAtoms.tsx mixes
+  // styled-component helpers with component exports by design; refactor is out of scope (DX-A5)
+  {
+    rules: {
+      'react-refresh/only-export-components': 'warn',
+    },
+  },
+  // vite.config.js runs in Node, not the browser — add node globals to suppress no-undef
+  {
+    files: ['vite.config.js', 'vite.config.d.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
   eslintConfigPrettier,
 );
