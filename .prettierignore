@@ -1,0 +1,7 @@
+dist/
+node_modules/
+coverage/
+*.md
+package-lock.json
+.claude/
+.agents/
