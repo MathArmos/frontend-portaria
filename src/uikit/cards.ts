@@ -1,5 +1,5 @@
-import styled from 'styled-components'
-import type { Rounded } from './types'
+import styled from 'styled-components';
+import type { Rounded } from './types';
 
 const roundedMap: Record<NonNullable<Rounded>, string> = {
   none: '0px',
@@ -7,7 +7,7 @@ const roundedMap: Record<NonNullable<Rounded>, string> = {
   md: 'var(--radius-md)',
   lg: 'var(--radius-lg)',
   full: 'var(--radius-full)',
-}
+};
 
 export const Card = styled.div<{ $rounded?: Rounded; $padding?: number; $hoverable?: boolean }>`
   background: var(--card-bg);
@@ -33,20 +33,20 @@ export const Card = styled.div<{ $rounded?: Rounded; $padding?: number; $hoverab
         0 2px 8px rgba(0, 0, 0, 0.06);
     }
   `}
-`
+`;
 
 export const CardHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
-`
+`;
 
 export const CardBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-`
+`;
 
 export const CardFooter = styled.div`
   display: flex;
@@ -56,4 +56,4 @@ export const CardFooter = styled.div`
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--color-border-subtle);
-`
+`;

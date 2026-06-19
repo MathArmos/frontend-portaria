@@ -1,5 +1,5 @@
-import styled, { css } from 'styled-components'
-import type { Variant, Size } from './types'
+import styled, { css } from 'styled-components';
+import type { Variant, Size } from './types';
 
 const sizeStyles = {
   sm: css`
@@ -17,7 +17,7 @@ const sizeStyles = {
     padding: 0 28px;
     font-size: 15px;
   `,
-}
+};
 
 const variantStyles = {
   primary: css`
@@ -76,7 +76,7 @@ const variantStyles = {
       transform: translateY(-1px);
     }
   `,
-}
+};
 
 export const Button = styled.button<{ $variant?: Variant; $size?: Size; $fullWidth?: boolean }>`
   display: inline-flex;
@@ -99,7 +99,7 @@ export const Button = styled.button<{ $variant?: Variant; $size?: Size; $fullWid
     cursor: not-allowed;
     transform: none !important;
   }
-`
+`;
 
 export const IconButton = styled.button<{ $active?: boolean }>`
   display: flex;
@@ -117,8 +117,9 @@ export const IconButton = styled.button<{ $active?: boolean }>`
   position: relative;
 
   &:hover {
-    background: ${({ $active }) => ($active ? 'var(--color-primary-dark)' : 'var(--color-surface-raised)')};
+    background: ${({ $active }) =>
+      $active ? 'var(--color-primary-dark)' : 'var(--color-surface-raised)'};
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
-`
+`;

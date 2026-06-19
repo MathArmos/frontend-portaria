@@ -1,6 +1,15 @@
-import { LayoutDashboard, Users, ShieldAlert, AlertTriangle, HelpCircle, LogOut } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Users,
+  ShieldAlert,
+  AlertTriangle,
+  HelpCircle,
+  LogOut,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth';
+import { useQuery } from '@tanstack/react-query';
+import { occurrenceService } from '@/shared/services/occurrence.service';
 import {
   SidebarWrapper,
   BrandArea,
@@ -16,10 +25,10 @@ import {
 } from './style';
 
 const navItems = [
-  { name: 'Dashboard',   icon: LayoutDashboard, path: '/' },
-  { name: 'Agent',       icon: Users,            path: '/agent' },
-  { name: 'Acesso',      icon: ShieldAlert,      path: '/acesso' },
-  { name: 'Ocorrências', icon: AlertTriangle,    path: '/ocorrencias' },
+  { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
+  { name: 'Agent', icon: Users, path: '/agent' },
+  { name: 'Acesso', icon: ShieldAlert, path: '/acesso' },
+  { name: 'Ocorrências', icon: AlertTriangle, path: '/ocorrencias' },
 ];
 
 function AetherisLogo() {
@@ -40,6 +49,13 @@ function AetherisLogo() {
 export function Sidebar() {
   const logout = useAuthStore((s) => s.logout);
   const navigate = useNavigate();
+
+  const { data: occurrences = [] } = useQuery({
+    queryKey: ['occurrences'],
+    queryFn: occurrenceService.getAll,
+  });
+
+  const openCount = occurrences.filter((occ) => occ.status === 'OPEN').length;
 
   const handleLogout = () => {
     logout();
@@ -63,7 +79,9 @@ export function Sidebar() {
           <StyledNavLink key={item.name} to={item.path}>
             <item.icon />
             <span>{item.name}</span>
-            {item.name === 'Ocorrências' && <SidebarBadge>3</SidebarBadge>}
+            {item.name === 'Ocorrências' && openCount > 0 && (
+              <SidebarBadge>{openCount}</SidebarBadge>
+            )}
           </StyledNavLink>
         ))}
       </NavMenu>

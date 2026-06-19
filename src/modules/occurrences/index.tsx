@@ -11,26 +11,34 @@ import {
   ViewToggleButton,
   OccurrenceGrid,
   CardGridCell,
-  OpenCounter
-} from './style'
-import React, { useState } from 'react'
-import { TextMuted } from '@/uikit'
-import { useOccurrences, OccurrenceStatus } from './hooks/useOccurrences'
-import OccurrenceList from './components/OccurrenceList'
-import OccurrenceCard from './components/OccurrenceCard'
-import OccurrenceDetails from './components/OccurrenceDetails'
-import CreateOccurrence from './components/CreateOccurrence'
-import OccurrenceToast from './components/OccurrenceToast'
-import { OCCURRENCE_TYPES } from './config/occurrenceTypes'
-import { Eyebrow } from './components/createAtoms'
-import { Button } from '@/uikit'
-import { Plus, LayoutGrid, List } from 'lucide-react'
-import type { Occurrence } from '@/shared/types/domain'
+  OpenCounter,
+} from './style';
+import React, { useState } from 'react';
+import { TextMuted } from '@/uikit';
+import { useOccurrences, OccurrenceStatus } from './hooks/useOccurrences';
+import OccurrenceList from './components/OccurrenceList';
+import OccurrenceCard from './components/OccurrenceCard';
+import OccurrenceDetails from './components/OccurrenceDetails';
+import CreateOccurrence from './components/CreateOccurrence';
+import OccurrenceToast from './components/OccurrenceToast';
+import { OCCURRENCE_TYPES } from './config/occurrenceTypes';
+import { Eyebrow } from './components/createAtoms';
+import { Button } from '@/uikit';
+import { Plus, LayoutGrid, List } from 'lucide-react';
+import type { Occurrence } from '@/shared/types/domain';
 
 const OccurrencesModule: React.FC = () => {
-  const { occurrences, modals, filters, selectedOccurrence, openStatusCount, justCreatedId, actions } = useOccurrences()
-  const [viewMode, setViewMode] = useState<'LIST' | 'GRID'>('GRID')
-  const [toast, setToast] = useState<Occurrence | null>(null)
+  const {
+    occurrences,
+    modals,
+    filters,
+    selectedOccurrence,
+    openStatusCount,
+    justCreatedId,
+    actions,
+  } = useOccurrences();
+  const [viewMode, setViewMode] = useState<'LIST' | 'GRID'>('GRID');
+  const [toast, setToast] = useState<Occurrence | null>(null);
 
   return (
     <ModuleWrapper>
@@ -47,9 +55,9 @@ const OccurrencesModule: React.FC = () => {
         <CreateOccurrence
           onClose={() => modals.create.close()}
           onSave={(payload) => {
-            const created = actions.addFromPayload(payload)
-            setToast(created)
-            modals.create.close()
+            const created = actions.addFromPayload(payload);
+            setToast(created);
+            modals.create.close();
           }}
         />
       )}
@@ -82,41 +90,45 @@ const OccurrencesModule: React.FC = () => {
               <option value="RESOLVED">Resolvido</option>
             </StyledSelect>
 
-            <StyledSelect
-              value={filters.type}
-              onChange={(e) => filters.setType(e.target.value)}
-            >
+            <StyledSelect value={filters.type} onChange={(e) => filters.setType(e.target.value)}>
               <option value="ALL">Todos os Tipos</option>
               {OCCURRENCE_TYPES.map((t) => (
-                <option key={t.id} value={t.id}>{t.label}</option>
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
               ))}
             </StyledSelect>
           </FilterBar>
 
           <ViewToggleGroup>
-            <ViewToggleButton
-              $active={viewMode === 'GRID'}
-              onClick={() => setViewMode('GRID')}
-            >
+            <ViewToggleButton $active={viewMode === 'GRID'} onClick={() => setViewMode('GRID')}>
               <LayoutGrid size={18} />
             </ViewToggleButton>
-            <ViewToggleButton
-              $active={viewMode === 'LIST'}
-              onClick={() => setViewMode('LIST')}
-            >
+            <ViewToggleButton $active={viewMode === 'LIST'} onClick={() => setViewMode('LIST')}>
               <List size={18} />
             </ViewToggleButton>
           </ViewToggleGroup>
         </HeaderRight>
       </HeaderActions>
 
-      <DoubleBezelContainer style={{ background: viewMode === 'GRID' ? 'transparent' : undefined, border: viewMode === 'GRID' ? 'none' : undefined, boxShadow: viewMode === 'GRID' ? 'none' : undefined, padding: viewMode === 'GRID' ? 0 : undefined }}>
-        <InnerCore style={{ background: viewMode === 'GRID' ? 'transparent' : undefined, border: viewMode === 'GRID' ? 'none' : undefined, padding: viewMode === 'GRID' ? 0 : undefined, minHeight: viewMode === 'GRID' ? 'auto' : undefined }}>
+      <DoubleBezelContainer
+        style={{
+          background: viewMode === 'GRID' ? 'transparent' : undefined,
+          border: viewMode === 'GRID' ? 'none' : undefined,
+          boxShadow: viewMode === 'GRID' ? 'none' : undefined,
+          padding: viewMode === 'GRID' ? 0 : undefined,
+        }}
+      >
+        <InnerCore
+          style={{
+            background: viewMode === 'GRID' ? 'transparent' : undefined,
+            border: viewMode === 'GRID' ? 'none' : undefined,
+            padding: viewMode === 'GRID' ? 0 : undefined,
+            minHeight: viewMode === 'GRID' ? 'auto' : undefined,
+          }}
+        >
           {viewMode === 'LIST' ? (
-            <OccurrenceList
-              occurrences={occurrences}
-              onSelect={(id) => modals.details.open(id)}
-            />
+            <OccurrenceList occurrences={occurrences} onSelect={(id) => modals.details.open(id)} />
           ) : (
             <OccurrenceGrid>
               {occurrences.map((occ, i) => (
@@ -133,7 +145,7 @@ const OccurrencesModule: React.FC = () => {
         </InnerCore>
       </DoubleBezelContainer>
     </ModuleWrapper>
-  )
-}
+  );
+};
 
-export default OccurrencesModule
+export default OccurrencesModule;

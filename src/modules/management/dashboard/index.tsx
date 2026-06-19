@@ -1,4 +1,4 @@
-import { DashboardWrapper, PageHeader, Crumb } from './style'
+import { DashboardWrapper, PageHeader, Crumb } from './style';
 
 export default function MetricsDashboard() {
   return (
@@ -24,10 +24,10 @@ export default function MetricsDashboard() {
           Em breve
         </div>
         <div style={{ fontSize: '0.95rem', maxWidth: 440, lineHeight: 1.6, opacity: 0.55 }}>
-          O painel de métricas operacionais está em desenvolvimento e será liberado
-          em breve, com indicadores de resolução, fila e escalonamento em tempo real.
+          O painel de métricas operacionais está em desenvolvimento e será liberado em breve, com
+          indicadores de resolução, fila e escalonamento em tempo real.
         </div>
       </div>
     </DashboardWrapper>
-  )
+  );
 }

@@ -42,7 +42,9 @@ export function Header() {
         {/* Profile */}
         <ProfileSection>
           <AvatarInfo>
-            <Text $weight="semibold" $size="sm">Admin</Text>
+            <Text $weight="semibold" $size="sm">
+              Admin
+            </Text>
             <Caption>admin@portaria.co</Caption>
           </AvatarInfo>
           <AvatarImageWrapper>

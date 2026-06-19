@@ -1,11 +1,22 @@
-import React from 'react'
-import { Table, Th, Td, Tr, OriginTag, StatusBadge, TypeLabel, ResidentName, SubText, DatePrimary } from '../style'
-import { formatType, formatStatus } from '@/shared/utils/occurrences'
-import type { Occurrence } from '@/shared/types/domain'
+import React from 'react';
+import {
+  Table,
+  Th,
+  Td,
+  Tr,
+  OriginTag,
+  StatusBadge,
+  TypeLabel,
+  ResidentName,
+  SubText,
+  DatePrimary,
+} from '../style';
+import { formatType, formatStatus } from '@/shared/utils/occurrences';
+import type { Occurrence } from '@/shared/types/domain';
 
 interface OccurrenceListProps {
-  occurrences: Occurrence[]
-  onSelect: (id: string) => void
+  occurrences: Occurrence[];
+  onSelect: (id: string) => void;
 }
 
 const OccurrenceList: React.FC<OccurrenceListProps> = ({ occurrences, onSelect }) => {
@@ -39,14 +50,17 @@ const OccurrenceList: React.FC<OccurrenceListProps> = ({ occurrences, onSelect }
             <Td>
               <DatePrimary>{new Date(occ.createdAt).toLocaleDateString()}</DatePrimary>
               <SubText>
-                {new Date(occ.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {new Date(occ.createdAt).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
               </SubText>
             </Td>
           </Tr>
         ))}
       </tbody>
     </Table>
-  )
-}
+  );
+};
 
-export default OccurrenceList
+export default OccurrenceList;

@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { Overlay, ModalPanel, ModalHeader, ModalBody, ModalFooter } from '@/uikit'
-import { Heading, TextArea, Button } from '@/uikit'
+import React, { useState } from 'react';
+import { Overlay, ModalPanel, ModalHeader, ModalBody, ModalFooter } from '@/uikit';
+import { Heading, TextArea, Button } from '@/uikit';
 import {
   OriginTag,
   StatusBadge,
@@ -11,16 +11,16 @@ import {
   AttachmentsGrid,
   AttachmentItem,
   ConfirmBanner,
-} from '../style'
-import { formatStatus } from '@/shared/utils/occurrences'
-import type { Occurrence } from '@/shared/types/domain'
-import { X, FileText, AlertTriangle } from 'lucide-react'
+} from '../style';
+import { formatStatus } from '@/shared/utils/occurrences';
+import type { Occurrence } from '@/shared/types/domain';
+import { X, FileText, AlertTriangle } from 'lucide-react';
 
 interface OccurrenceDetailsProps {
-  occurrence: Occurrence
-  onClose: () => void
-  onAssume: (id: string) => void
-  onResolve: (id: string) => void
+  occurrence: Occurrence;
+  onClose: () => void;
+  onAssume: (id: string) => void;
+  onResolve: (id: string) => void;
 }
 
 const OccurrenceDetails: React.FC<OccurrenceDetailsProps> = ({
@@ -29,20 +29,22 @@ const OccurrenceDetails: React.FC<OccurrenceDetailsProps> = ({
   onAssume,
   onResolve,
 }) => {
-  const [confirmingBlock, setConfirmingBlock] = useState(false)
+  const [confirmingBlock, setConfirmingBlock] = useState(false);
 
   const handleConfirmBlock = () => {
-    onResolve(occurrence.id)
-    setConfirmingBlock(false)
-    onClose()
-  }
+    onResolve(occurrence.id);
+    setConfirmingBlock(false);
+    onClose();
+  };
 
   return (
     <Overlay onClick={onClose}>
       <ModalPanel onClick={(e) => e.stopPropagation()}>
         <ModalHeader>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+            <div
+              style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}
+            >
               <Heading $size="md">Ocorrência #{occurrence.id}</Heading>
               <OriginTag $origin={occurrence.origin}>{occurrence.origin}</OriginTag>
             </div>
@@ -89,12 +91,18 @@ const OccurrenceDetails: React.FC<OccurrenceDetailsProps> = ({
                 <AlertTriangle size={16} />
                 Confirmar execução do bloqueio?
               </ConfirmBanner>
-              <Button $variant="secondary" onClick={() => setConfirmingBlock(false)}>Cancelar</Button>
-              <Button $variant="danger" onClick={handleConfirmBlock}>Confirmar</Button>
+              <Button $variant="secondary" onClick={() => setConfirmingBlock(false)}>
+                Cancelar
+              </Button>
+              <Button $variant="danger" onClick={handleConfirmBlock}>
+                Confirmar
+              </Button>
             </>
           ) : (
             <>
-              <Button $variant="secondary" onClick={onClose}>Fechar</Button>
+              <Button $variant="secondary" onClick={onClose}>
+                Fechar
+              </Button>
 
               {occurrence.type === 'BLOQUEIO_EXCLUSAO' && occurrence.status !== 'RESOLVED' && (
                 <Button $variant="danger" onClick={() => setConfirmingBlock(true)}>
@@ -118,7 +126,7 @@ const OccurrenceDetails: React.FC<OccurrenceDetailsProps> = ({
         </ModalFooter>
       </ModalPanel>
     </Overlay>
-  )
-}
+  );
+};
 
-export default OccurrenceDetails
+export default OccurrenceDetails;

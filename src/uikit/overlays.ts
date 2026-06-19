@@ -1,21 +1,21 @@
-import styled, { keyframes } from 'styled-components'
+import styled, { keyframes } from 'styled-components';
 
 // ─── Animations ────────────────────────────────────────────────────────────
 
 const fadeIn = keyframes`
   from { opacity: 0; }
   to   { opacity: 1; }
-`
+`;
 
 const slideUp = keyframes`
   from { opacity: 0; transform: translateY(32px); }
   to   { opacity: 1; transform: translateY(0); }
-`
+`;
 
 const slideInRight = keyframes`
   from { opacity: 0; transform: translateX(100%); }
   to   { opacity: 1; transform: translateX(0); }
-`
+`;
 
 // ─── Overlay (glass backdrop) ──────────────────────────────────────────────
 
@@ -31,14 +31,14 @@ export const Overlay = styled.div`
   justify-content: center;
   padding: 20px;
   animation: ${fadeIn} 0.25s ease;
-`
+`;
 
 export const DrawerOverlay = styled(Overlay)`
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   justify-content: flex-end;
   padding: 0;
-`
+`;
 
 // ─── Modal Panel ───────────────────────────────────────────────────────────
 
@@ -56,7 +56,7 @@ export const ModalPanel = styled.div<{ $width?: string }>`
   box-shadow: 0 32px 64px rgba(0, 0, 0, 0.28);
   overflow: hidden;
   animation: ${slideUp} 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-`
+`;
 
 export const ModalHeader = styled.div`
   padding: 24px;
@@ -65,7 +65,7 @@ export const ModalHeader = styled.div`
   justify-content: space-between;
   align-items: flex-start;
   flex-shrink: 0;
-`
+`;
 
 export const ModalBody = styled.div`
   padding: 24px;
@@ -74,7 +74,7 @@ export const ModalBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-`
+`;
 
 export const ModalFooter = styled.div`
   padding: 20px 24px;
@@ -84,7 +84,7 @@ export const ModalFooter = styled.div`
   justify-content: flex-end;
   flex-shrink: 0;
   background: var(--modal-footer-bg);
-`
+`;
 
 // ─── Drawer Panel ────────────────────────────────────────────────────────────
 
@@ -113,7 +113,7 @@ export const DrawerPanel = styled.div<{ $width?: string }>`
     pointer-events: none;
     z-index: 0;
   }
-`
+`;
 
 export const DrawerHeader = styled.div`
   padding: 40px 48px 24px 48px;
@@ -121,7 +121,7 @@ export const DrawerHeader = styled.div`
   flex-direction: column;
   gap: 8px;
   z-index: 1;
-`
+`;
 
 export const DrawerBody = styled.div`
   padding: 0 48px 48px 48px;
@@ -130,7 +130,7 @@ export const DrawerBody = styled.div`
   z-index: 1;
   display: flex;
   flex-direction: column;
-`
+`;
 
 export const DrawerFooter = styled.div`
   padding: 32px 48px;
@@ -139,7 +139,7 @@ export const DrawerFooter = styled.div`
   display: flex;
   justify-content: flex-end;
   z-index: 1;
-`
+`;
 
 export const DrawerBloom = styled.div`
   position: absolute;
@@ -150,7 +150,7 @@ export const DrawerBloom = styled.div`
   background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
-`
+`;
 
 // ─── Modal Content Components ──────────────────────────────────────────────
 
@@ -159,7 +159,7 @@ export const DrawerBloom = styled.div`
 export const TooltipWrapper = styled.div`
   position: relative;
   display: inline-flex;
-`
+`;
 
 export const TooltipBox = styled.div`
   position: absolute;
@@ -190,4 +190,4 @@ export const TooltipBox = styled.div`
     border: 5px solid transparent;
     border-top-color: #1e293b;
   }
-`
+`;

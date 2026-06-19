@@ -1,44 +1,44 @@
-import { useState, FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import styled, { keyframes } from 'styled-components'
-import { Mail, Lock, AlertCircle, Shield, Bell, Users, Eye } from 'lucide-react'
-import { useAuthStore } from '@/store/auth'
-import { Button, Input, InputWrapper, InputIcon } from '@/uikit'
+import { useState, FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import styled, { keyframes } from 'styled-components';
+import { Mail, Lock, AlertCircle, Shield, Bell, Users, Eye } from 'lucide-react';
+import { useAuthStore } from '@/store/auth';
+import { Button, Input, InputWrapper, InputIcon } from '@/uikit';
 
 /* ──────────────────────────── Component ──────────────────────────── */
 
 export default function LoginPage() {
-  const login = useAuthStore((s) => s.login)
-  const navigate = useNavigate()
+  const login = useAuthStore((s) => s.login);
+  const navigate = useNavigate();
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setError(null)
-    setLoading(true)
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
     try {
-      await login(email, password)
-      navigate('/', { replace: true })
+      await login(email, password);
+      navigate('/', { replace: true });
     } catch (err: unknown) {
-      const status = (err as { response?: { status?: number } })?.response?.status
+      const status = (err as { response?: { status?: number } })?.response?.status;
       if (status === 401 || status === 403) {
-        setError('E-mail ou senha incorretos.')
+        setError('E-mail ou senha incorretos.');
       } else if (status === 429) {
-        setError('Muitas tentativas. Aguarde alguns minutos.')
+        setError('Muitas tentativas. Aguarde alguns minutos.');
       } else {
-        setError('Erro ao conectar. Tente novamente.')
+        setError('Erro ao conectar. Tente novamente.');
       }
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
-    <Page>
+    <Page data-theme="light">
       {/* ── Left: Art Panel ── */}
       <ArtPanel>
         {/* Decorative blobs */}
@@ -47,12 +47,36 @@ export default function LoginPage() {
         <Blob $top="30%" $left="-20%" $size="160px" $opacity={0.08} $delay="4s" />
 
         {/* Floating shapes */}
-        <FloatingDot $top="15%" $left="20%" $color="rgba(255,255,255,0.5)" $size="10px" $delay="0s" />
-        <FloatingDot $top="25%" $left="75%" $color="rgba(251,191,36,0.7)" $size="12px" $delay="1s" />
+        <FloatingDot
+          $top="15%"
+          $left="20%"
+          $color="rgba(255,255,255,0.5)"
+          $size="10px"
+          $delay="0s"
+        />
+        <FloatingDot
+          $top="25%"
+          $left="75%"
+          $color="rgba(251,191,36,0.7)"
+          $size="12px"
+          $delay="1s"
+        />
         <FloatingDot $top="70%" $left="15%" $color="rgba(52,211,153,0.6)" $size="8px" $delay="2s" />
-        <FloatingDot $top="80%" $left="80%" $color="rgba(255,255,255,0.35)" $size="14px" $delay="0.5s" />
+        <FloatingDot
+          $top="80%"
+          $left="80%"
+          $color="rgba(255,255,255,0.35)"
+          $size="14px"
+          $delay="0.5s"
+        />
         <FloatingDot $top="45%" $left="85%" $color="rgba(251,146,60,0.5)" $size="9px" $delay="3s" />
-        <FloatingDot $top="55%" $left="10%" $color="rgba(167,139,250,0.5)" $size="11px" $delay="1.5s" />
+        <FloatingDot
+          $top="55%"
+          $left="10%"
+          $color="rgba(167,139,250,0.5)"
+          $size="11px"
+          $delay="1.5s"
+        />
 
         {/* Floating Cards */}
         <FloatingCardWrapper $top="12%" $left="8%" $delay="0s" $rotate="-6deg">
@@ -130,7 +154,9 @@ export default function LoginPage() {
             <Field>
               <Label htmlFor="login-email">E-mail</Label>
               <InputWrapper>
-                <InputIcon><Mail size={16} /></InputIcon>
+                <InputIcon>
+                  <Mail size={16} />
+                </InputIcon>
                 <Input
                   id="login-email"
                   type="email"
@@ -151,7 +177,9 @@ export default function LoginPage() {
                 <ForgotLink href="#">Esqueceu a senha?</ForgotLink>
               </LabelRow>
               <InputWrapper>
-                <InputIcon><Lock size={16} /></InputIcon>
+                <InputIcon>
+                  <Lock size={16} />
+                </InputIcon>
                 <Input
                   id="login-password"
                   type="password"
@@ -186,7 +214,7 @@ export default function LoginPage() {
         </FormContainer>
       </FormPanel>
     </Page>
-  )
+  );
 }
 
 /* ──────────────────────────── Animations ──────────────────────────── */
@@ -194,23 +222,23 @@ export default function LoginPage() {
 const float = keyframes`
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-14px); }
-`
+`;
 
 const floatSlow = keyframes`
   0%, 100% { transform: translateY(0) scale(1); }
   50%      { transform: translateY(-8px) scale(1.05); }
-`
+`;
 
 const shimmer = keyframes`
   0%   { opacity: 0.4; }
   50%  { opacity: 1; }
   100% { opacity: 0.4; }
-`
+`;
 
 const fadeInUp = keyframes`
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
-`
+`;
 
 /* ──────────────────────────── Layout ──────────────────────────── */
 
@@ -222,7 +250,7 @@ const Page = styled.div`
   @media (max-width: 900px) {
     flex-direction: column;
   }
-`
+`;
 
 /* ── Art Panel (Left) ── */
 
@@ -240,9 +268,15 @@ const ArtPanel = styled.div`
     min-height: 340px;
     padding: 36px 28px;
   }
-`
+`;
 
-const Blob = styled.div<{ $top: string; $left: string; $size: string; $opacity: number; $delay: string }>`
+const Blob = styled.div<{
+  $top: string;
+  $left: string;
+  $size: string;
+  $opacity: number;
+  $delay: string;
+}>`
   position: absolute;
   top: ${(p) => p.$top};
   left: ${(p) => p.$left};
@@ -253,9 +287,15 @@ const Blob = styled.div<{ $top: string; $left: string; $size: string; $opacity: 
   filter: blur(60px);
   animation: ${floatSlow} 8s ease-in-out ${(p) => p.$delay} infinite;
   pointer-events: none;
-`
+`;
 
-const FloatingDot = styled.div<{ $top: string; $left: string; $color: string; $size: string; $delay: string }>`
+const FloatingDot = styled.div<{
+  $top: string;
+  $left: string;
+  $color: string;
+  $size: string;
+  $delay: string;
+}>`
   position: absolute;
   top: ${(p) => p.$top};
   left: ${(p) => p.$left};
@@ -265,11 +305,16 @@ const FloatingDot = styled.div<{ $top: string; $left: string; $color: string; $s
   background: ${(p) => p.$color};
   animation: ${shimmer} 3s ease-in-out ${(p) => p.$delay} infinite;
   pointer-events: none;
-`
+`;
 
 /* ── Floating Cards ── */
 
-const FloatingCardWrapper = styled.div<{ $top: string; $left: string; $delay: string; $rotate: string }>`
+const FloatingCardWrapper = styled.div<{
+  $top: string;
+  $left: string;
+  $delay: string;
+  $rotate: string;
+}>`
   position: absolute;
   top: ${(p) => p.$top};
   left: ${(p) => p.$left};
@@ -280,7 +325,7 @@ const FloatingCardWrapper = styled.div<{ $top: string; $left: string; $delay: st
   @media (max-width: 900px) {
     display: none;
   }
-`
+`;
 
 const FloatingCard = styled.div`
   display: flex;
@@ -294,7 +339,7 @@ const FloatingCard = styled.div`
   padding: 16px 20px;
   min-width: 240px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-`
+`;
 
 const FloatingCardIcon = styled.div<{ $bg: string; $color: string }>`
   display: flex;
@@ -306,26 +351,26 @@ const FloatingCardIcon = styled.div<{ $bg: string; $color: string }>`
   background: ${(p) => p.$bg};
   color: ${(p) => p.$color};
   flex-shrink: 0;
-`
+`;
 
 const FloatingCardContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
-`
+`;
 
 const FloatingCardTitle = styled.span`
   font-family: 'Outfit', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #ffffff;
-`
+`;
 
 const FloatingCardDesc = styled.span`
   font-family: 'Outfit', sans-serif;
   font-size: 11px;
   color: rgba(255, 255, 255, 0.65);
-`
+`;
 
 /* ── Art Bottom Text ── */
 
@@ -337,7 +382,7 @@ const ArtContent = styled.div`
   gap: 12px;
   max-width: 400px;
   animation: ${fadeInUp} 0.8s ease-out;
-`
+`;
 
 const ArtHeading = styled.h2`
   font-family: 'Outfit', sans-serif;
@@ -351,7 +396,7 @@ const ArtHeading = styled.h2`
   @media (max-width: 900px) {
     font-size: 24px;
   }
-`
+`;
 
 const ArtSub = styled.p`
   font-family: 'Outfit', sans-serif;
@@ -363,7 +408,7 @@ const ArtSub = styled.p`
   @media (max-width: 900px) {
     font-size: 13px;
   }
-`
+`;
 
 /* ── Form Panel (Right) ── */
 
@@ -380,7 +425,7 @@ const FormPanel = styled.div`
     min-height: auto;
     padding: 40px 24px;
   }
-`
+`;
 
 const FormContainer = styled.div`
   width: 100%;
@@ -389,24 +434,24 @@ const FormContainer = styled.div`
   flex-direction: column;
   gap: 32px;
   animation: ${fadeInUp} 0.6s ease-out;
-`
+`;
 
 const LogoArea = styled.div`
   display: flex;
   justify-content: center;
-`
+`;
 
 const LogoMark = styled.div`
   color: var(--color-primary);
   display: flex;
-`
+`;
 
 const HeaderArea = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
   text-align: center;
-`
+`;
 
 const Heading = styled.h1`
   font-family: 'Outfit', sans-serif;
@@ -415,7 +460,7 @@ const Heading = styled.h1`
   color: var(--color-text);
   margin: 0;
   letter-spacing: -0.3px;
-`
+`;
 
 const Subtitle = styled.p`
   font-family: 'Outfit', sans-serif;
@@ -423,32 +468,32 @@ const Subtitle = styled.p`
   color: var(--color-text-muted);
   margin: 0;
   line-height: 1.5;
-`
+`;
 
 const Form = styled.form`
   display: flex;
   flex-direction: column;
   gap: 20px;
-`
+`;
 
 const Field = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-`
+`;
 
 const LabelRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-`
+`;
 
 const Label = styled.label`
   font-family: 'Outfit', sans-serif;
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text-muted);
-`
+`;
 
 const ForgotLink = styled.a`
   font-family: 'Outfit', sans-serif;
@@ -461,7 +506,7 @@ const ForgotLink = styled.a`
   &:hover {
     opacity: 0.8;
   }
-`
+`;
 
 const ErrorBox = styled.div`
   display: flex;
@@ -473,7 +518,7 @@ const ErrorBox = styled.div`
   color: var(--color-danger);
   font-family: 'Outfit', sans-serif;
   font-size: 13px;
-`
+`;
 
 const FooterNote = styled.div`
   display: flex;
@@ -484,4 +529,4 @@ const FooterNote = styled.div`
   font-size: 12px;
   color: var(--color-text-subtle);
   margin-top: 8px;
-`
+`;

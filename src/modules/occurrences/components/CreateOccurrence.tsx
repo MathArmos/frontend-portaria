@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import styled, { keyframes, css } from 'styled-components'
-import { X, ArrowRight, ArrowLeft } from 'lucide-react'
+import React, { useState } from 'react';
+import styled, { keyframes, css } from 'styled-components';
+import { X, ArrowRight, ArrowLeft } from 'lucide-react';
 import {
   OCCURRENCE_TYPES,
   FIELD_SCHEMAS,
@@ -9,26 +9,26 @@ import {
   SAMPLE_PAYLOAD,
   typeMeta,
   type OccurrenceTypeId,
-} from '../config/occurrenceTypes'
-import { DynField, Eyebrow, isFullWidthField } from './createAtoms'
+} from '../config/occurrenceTypes';
+import { DynField, Eyebrow, isFullWidthField } from './createAtoms';
 
 // ─── Overlay + panel ────────────────────────────────────────────────────────
 
 const fadeIn = keyframes`
   from { opacity: 0; } to { opacity: 1; }
-`
+`;
 const slideUpCenter = keyframes`
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
-`
+`;
 const fadeInUp = keyframes`
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
-`
+`;
 const slideDown = keyframes`
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
-`
+`;
 
 const Scrim = styled.div`
   position: fixed;
@@ -42,7 +42,7 @@ const Scrim = styled.div`
   justify-content: center;
   padding: 32px;
   animation: ${fadeIn} 0.25s var(--transition-main);
-`
+`;
 
 const Panel = styled.div`
   width: 100%;
@@ -57,18 +57,18 @@ const Panel = styled.div`
   padding: 32px;
   overflow-y: auto;
   animation: ${slideUpCenter} 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-`
+`;
 
 const HeaderRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-`
+`;
 
 const TitleBlock = styled.div`
   flex: 1;
-`
+`;
 
 const Title = styled.div`
   font-size: 30px;
@@ -76,13 +76,13 @@ const Title = styled.div`
   color: var(--color-text);
   letter-spacing: -0.035em;
   margin-top: 10px;
-`
+`;
 
 const Subtitle = styled.div`
   font-size: 13px;
   color: var(--color-text-muted);
   margin-top: 6px;
-`
+`;
 
 const CloseBtn = styled.button`
   width: 40px;
@@ -103,7 +103,7 @@ const CloseBtn = styled.button`
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   }
-`
+`;
 
 // ─── Bento selector ─────────────────────────────────────────────────────────
 
@@ -113,7 +113,7 @@ const BentoGrid = styled.div`
   grid-auto-rows: 100px;
   gap: 12px;
   margin-top: 24px;
-`
+`;
 
 const toneCss = (accent: string, tint: string) => css`
   &:hover {
@@ -121,14 +121,14 @@ const toneCss = (accent: string, tint: string) => css`
     border-color: ${accent};
     box-shadow: 0 14px 28px -10px ${tint};
   }
-`
+`;
 
 const BentoTile = styled.button<{
-  $col: string
-  $row: string
-  $accent: string
-  $tint: string
-  $i: number
+  $col: string;
+  $row: string;
+  $accent: string;
+  $tint: string;
+  $i: number;
 }>`
   grid-column: ${({ $col }) => $col};
   grid-row: ${({ $row }) => $row};
@@ -161,7 +161,7 @@ const BentoTile = styled.button<{
     background: ${({ $tint }) => $tint};
     pointer-events: none;
   }
-`
+`;
 
 const TileDot = styled.div<{ $accent: string; $tint: string }>`
   width: 30px;
@@ -181,7 +181,7 @@ const TileDot = styled.div<{ $accent: string; $tint: string }>`
     border-radius: 50%;
     background: ${({ $accent }) => $accent};
   }
-`
+`;
 
 const TileCat = styled.div<{ $accent: string }>`
   font-size: 10px;
@@ -190,7 +190,7 @@ const TileCat = styled.div<{ $accent: string }>`
   text-transform: uppercase;
   color: ${({ $accent }) => $accent};
   margin-bottom: 4px;
-`
+`;
 
 const TileLabel = styled.div<{ $big?: boolean }>`
   font-size: ${({ $big }) => ($big ? 17 : 14)}px;
@@ -200,11 +200,11 @@ const TileLabel = styled.div<{ $big?: boolean }>`
   line-height: 1.3;
   z-index: 1;
   position: relative;
-`
+`;
 
 interface BentoSelectorProps {
-  onPick: (id: OccurrenceTypeId) => void
-  onClose: () => void
+  onPick: (id: OccurrenceTypeId) => void;
+  onClose: () => void;
 }
 
 const BentoSelector: React.FC<BentoSelectorProps> = ({ onPick, onClose }) => (
@@ -222,8 +222,8 @@ const BentoSelector: React.FC<BentoSelectorProps> = ({ onPick, onClose }) => (
 
     <BentoGrid>
       {OCCURRENCE_TYPES.map((t, i) => {
-        const layout = BENTO_LAYOUT[t.id]
-        const tone = TONE_STYLES[layout.tone]
+        const layout = BENTO_LAYOUT[t.id];
+        const tone = TONE_STYLES[layout.tone];
         return (
           <BentoTile
             key={t.id}
@@ -241,11 +241,11 @@ const BentoSelector: React.FC<BentoSelectorProps> = ({ onPick, onClose }) => (
               <TileLabel $big={layout.row === 'span 2'}>{t.label}</TileLabel>
             </div>
           </BentoTile>
-        )
+        );
       })}
     </BentoGrid>
   </>
-)
+);
 
 // ─── Form step ──────────────────────────────────────────────────────────────
 
@@ -259,7 +259,7 @@ const TypeBanner = styled.div<{ $accent: string; $tint: string }>`
   background: ${({ $tint }) => $tint};
   border: 1px solid ${({ $accent }) => $accent}30;
   animation: ${slideDown} 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
-`
+`;
 
 const TypeBannerIcon = styled.div<{ $accent: string }>`
   width: 38px;
@@ -278,14 +278,14 @@ const TypeBannerIcon = styled.div<{ $accent: string }>`
     border-radius: 50%;
     background: ${({ $accent }) => $accent};
   }
-`
+`;
 
 const TypeBannerText = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
-`
+`;
 
 const TypeBannerCat = styled.div`
   font-size: 11px;
@@ -293,13 +293,13 @@ const TypeBannerCat = styled.div`
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-`
+`;
 
 const TypeBannerLabel = styled.div`
   font-size: 17px;
   font-weight: 600;
   color: var(--color-text);
-`
+`;
 
 const ChangeTypeBtn = styled.button`
   padding: 8px 14px;
@@ -325,7 +325,7 @@ const ChangeTypeBtn = styled.button`
     opacity: 0.4;
     cursor: not-allowed;
   }
-`
+`;
 
 const FormBezel = styled.div`
   margin-top: 24px;
@@ -336,26 +336,26 @@ const FormBezel = styled.div`
   border-radius: 32px;
   padding: 8px;
   box-shadow: var(--glass-shadow);
-`
+`;
 
 const FormInner = styled.div`
   background: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
   border-radius: 24px;
   padding: 30px;
-`
+`;
 
 const FieldGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-`
+`;
 
 const FieldCell = styled.div<{ $full?: boolean; $i: number }>`
   grid-column: ${({ $full }) => ($full ? '1 / -1' : 'auto')};
   animation: ${fadeInUp} 0.45s cubic-bezier(0.32, 0.72, 0, 1) both;
   animation-delay: ${({ $i }) => $i * 55}ms;
-`
+`;
 
 const FooterRow = styled.div`
   display: flex;
@@ -364,7 +364,7 @@ const FooterRow = styled.div`
   margin-top: 20px;
   gap: 12px;
   flex-wrap: wrap;
-`
+`;
 
 const DraftPill = styled.div`
   display: inline-flex;
@@ -384,12 +384,12 @@ const DraftPill = styled.div`
     border-radius: 50%;
     background: var(--color-warning);
   }
-`
+`;
 
 const FooterActions = styled.div`
   display: flex;
   gap: 10px;
-`
+`;
 
 const GhostBtn = styled.button`
   border-radius: var(--radius-full);
@@ -409,8 +409,11 @@ const GhostBtn = styled.button`
     color: var(--color-text);
   }
 
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-`
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
 
 const PrimaryPillBtn = styled.button<{ $iconSlot?: boolean }>`
   display: inline-flex;
@@ -440,8 +443,12 @@ const PrimaryPillBtn = styled.button<{ $iconSlot?: boolean }>`
   &:active:not(:disabled) {
     transform: scale(0.98);
   }
-  &:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-`
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+`;
 
 const TrailingSlot = styled.span`
   width: 32px;
@@ -456,43 +463,47 @@ const TrailingSlot = styled.span`
   ${PrimaryPillBtn}:hover & {
     transform: translate(3px, -1px) scale(1.05);
   }
-`
+`;
 
 interface FormStepProps {
-  typeId: OccurrenceTypeId
-  onBack: () => void
-  onSubmit: (payload: { typeId: OccurrenceTypeId; values: Record<string, unknown>; reason: string }) => void
-  onClose: () => void
+  typeId: OccurrenceTypeId;
+  onBack: () => void;
+  onSubmit: (payload: {
+    typeId: OccurrenceTypeId;
+    values: Record<string, unknown>;
+    reason: string;
+  }) => void;
+  onClose: () => void;
 }
 
 const FormStep: React.FC<FormStepProps> = ({ typeId, onBack, onSubmit, onClose }) => {
-  const [values, setValues] = useState<Record<string, unknown>>(SAMPLE_PAYLOAD[typeId] ?? {})
-  const [errors, setErrors] = useState<Record<string, string | undefined>>({})
-  const [submitting, setSubmitting] = useState(false)
+  const [values, setValues] = useState<Record<string, unknown>>(SAMPLE_PAYLOAD[typeId] ?? {});
+  const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  const schema = FIELD_SCHEMAS[typeId]
-  const meta = typeMeta(typeId)!
-  const tone = TONE_STYLES[BENTO_LAYOUT[typeId].tone]
+  const schema = FIELD_SCHEMAS[typeId];
+  const meta = typeMeta(typeId)!;
+  const tone = TONE_STYLES[BENTO_LAYOUT[typeId].tone];
 
   const submit = () => {
-    const next: Record<string, string | undefined> = {}
-    schema.forEach(f => {
+    const next: Record<string, string | undefined> = {};
+    schema.forEach((f) => {
       if (f.required) {
-        const v = values[f.id]
+        const v = values[f.id];
         if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) {
-          next[f.id] = 'Campo obrigatório'
+          next[f.id] = 'Campo obrigatório';
         }
       }
-    })
+    });
     if (Object.keys(next).length > 0) {
-      setErrors(next)
-      return
+      setErrors(next);
+      return;
     }
-    setSubmitting(true)
+    setSubmitting(true);
     window.setTimeout(() => {
-      onSubmit({ typeId, values, reason: meta.label })
-    }, 700)
-  }
+      onSubmit({ typeId, values, reason: meta.label });
+    }, 700);
+  };
 
   return (
     <>
@@ -524,9 +535,9 @@ const FormStep: React.FC<FormStepProps> = ({ typeId, onBack, onSubmit, onClose }
                 <DynField
                   field={field}
                   value={values[field.id]}
-                  onChange={v => {
-                    setValues(prev => ({ ...prev, [field.id]: v }))
-                    setErrors(prev => ({ ...prev, [field.id]: undefined }))
+                  onChange={(v) => {
+                    setValues((prev) => ({ ...prev, [field.id]: v }));
+                    setErrors((prev) => ({ ...prev, [field.id]: undefined }));
                   }}
                   error={errors[field.id]}
                 />
@@ -539,7 +550,9 @@ const FormStep: React.FC<FormStepProps> = ({ typeId, onBack, onSubmit, onClose }
       <FooterRow>
         <DraftPill>Rascunho · salvo automaticamente</DraftPill>
         <FooterActions>
-          <GhostBtn type="button" onClick={onBack} disabled={submitting}>Voltar</GhostBtn>
+          <GhostBtn type="button" onClick={onBack} disabled={submitting}>
+            Voltar
+          </GhostBtn>
           <PrimaryPillBtn
             type="button"
             onClick={submit}
@@ -556,28 +569,28 @@ const FormStep: React.FC<FormStepProps> = ({ typeId, onBack, onSubmit, onClose }
         </FooterActions>
       </FooterRow>
     </>
-  )
-}
+  );
+};
 
 // ─── Root ───────────────────────────────────────────────────────────────────
 
 export interface CreateOccurrencePayload {
-  typeId: OccurrenceTypeId
-  reason: string
-  values: Record<string, unknown>
+  typeId: OccurrenceTypeId;
+  reason: string;
+  values: Record<string, unknown>;
 }
 
 interface CreateOccurrenceProps {
-  onClose: () => void
-  onSave: (payload: CreateOccurrencePayload) => void
+  onClose: () => void;
+  onSave: (payload: CreateOccurrencePayload) => void;
 }
 
 const CreateOccurrence: React.FC<CreateOccurrenceProps> = ({ onClose, onSave }) => {
-  const [typeId, setTypeId] = useState<OccurrenceTypeId | null>(null)
+  const [typeId, setTypeId] = useState<OccurrenceTypeId | null>(null);
 
   return (
     <Scrim onClick={onClose}>
-      <Panel onClick={e => e.stopPropagation()}>
+      <Panel onClick={(e) => e.stopPropagation()}>
         {typeId === null ? (
           <BentoSelector onPick={setTypeId} onClose={onClose} />
         ) : (
@@ -590,7 +603,7 @@ const CreateOccurrence: React.FC<CreateOccurrenceProps> = ({ onClose, onSave }) 
         )}
       </Panel>
     </Scrim>
-  )
-}
+  );
+};
 
-export default CreateOccurrence
+export default CreateOccurrence;

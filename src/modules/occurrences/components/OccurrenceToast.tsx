@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react'
-import styled, { keyframes } from 'styled-components'
-import { Check } from 'lucide-react'
-import type { Occurrence } from '@/shared/types/domain'
+import React, { useEffect } from 'react';
+import styled, { keyframes } from 'styled-components';
+import { Check } from 'lucide-react';
+import type { Occurrence } from '@/shared/types/domain';
 
 const slideUp = keyframes`
   from { opacity: 0; transform: translateY(24px) translateX(-50%); }
   to   { opacity: 1; transform: translateY(0) translateX(-50%); }
-`
+`;
 
 const ToastWrap = styled.div`
   position: fixed;
@@ -32,7 +32,7 @@ const ToastWrap = styled.div`
     background: #1f2937;
     border-color: rgba(255, 255, 255, 0.08);
   }
-`
+`;
 
 const CheckBubble = styled.div`
   width: 26px;
@@ -42,19 +42,19 @@ const CheckBubble = styled.div`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-`
+`;
 
 interface ToastProps {
-  occurrence: Occurrence
-  onDismiss: () => void
-  durationMs?: number
+  occurrence: Occurrence;
+  onDismiss: () => void;
+  durationMs?: number;
 }
 
 const OccurrenceToast: React.FC<ToastProps> = ({ occurrence, onDismiss, durationMs = 4500 }) => {
   useEffect(() => {
-    const t = window.setTimeout(onDismiss, durationMs)
-    return () => window.clearTimeout(t)
-  }, [onDismiss, durationMs])
+    const t = window.setTimeout(onDismiss, durationMs);
+    return () => window.clearTimeout(t);
+  }, [onDismiss, durationMs]);
 
   return (
     <ToastWrap role="status" aria-live="polite">
@@ -63,7 +63,7 @@ const OccurrenceToast: React.FC<ToastProps> = ({ occurrence, onDismiss, duration
       </CheckBubble>
       Ocorrência <b style={{ marginLeft: 2 }}>{occurrence.id}</b> registrada com sucesso.
     </ToastWrap>
-  )
-}
+  );
+};
 
-export default OccurrenceToast
+export default OccurrenceToast;

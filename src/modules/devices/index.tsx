@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import { Plus, LayoutGrid, List } from 'lucide-react'
-import { 
-  PageWrapper, 
-  HeaderSection, 
-  TitleGroup, 
-  Title, 
+import { useState, useMemo } from 'react';
+import { Plus, LayoutGrid, List } from 'lucide-react';
+import {
+  PageWrapper,
+  HeaderSection,
+  TitleGroup,
+  Title,
   MagicButton,
   FilterBar,
   FilterGroup,
@@ -12,32 +12,91 @@ import {
   ViewToggleGroup,
   ViewToggleButton,
   DeviceGrid,
-  ListWrapper
-} from './style'
-import { DeviceCard } from './components/DeviceCard'
-import { DeviceListTable } from './components/DeviceListTable'
-import { DeviceDetailPanel } from './components/DeviceDetailPanel'
-import { DeviceCreationWizard } from './components/DeviceCreationWizard'
-import { useDevices } from '../../shared/hooks/useDevices'
-import { Device } from '../../shared/types/domain'
+  ListWrapper,
+  SecondaryFilterBar,
+  FilterSelectWrapper,
+  FilterSelectLabel,
+  FilterSelect,
+  ClearFiltersButton,
+} from './style';
+import { DeviceCard } from './components/DeviceCard';
+import { DeviceListTable } from './components/DeviceListTable';
+import { DeviceDetailPanel } from './components/DeviceDetailPanel';
+import { DeviceCreationWizard } from './components/DeviceCreationWizard';
+import { useDevices } from '../../shared/hooks/useDevices';
+import { Device } from '../../shared/types/domain';
 
 export default function DevicesPage() {
-  const { data: devices, isLoading } = useDevices()
-  const [selectedDevice, setSelectedDevice] = useState<Device | null>(null)
-  const [isWizardOpen, setIsWizardOpen] = useState(false)
-  const [activeFilter, setActiveFilter] = useState<'ALL' | 'CAMERAS' | 'GATEWAYS'>('ALL')
-  const [viewMode, setViewMode] = useState<'GRID' | 'LIST'>('GRID')
+  const { data: devices, isLoading } = useDevices();
+  const [selectedDevice, setSelectedDevice] = useState<Device | null>(null);
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<'ALL' | 'CAMERAS' | 'GATEWAYS'>('ALL');
+  const [viewMode, setViewMode] = useState<'GRID' | 'LIST'>('GRID');
 
-  const filteredDevices = devices?.filter(d => {
-    if (activeFilter === 'ALL') return true
-    if (activeFilter === 'GATEWAYS') return d.type === 'GATE_CONTROL'
-    if (activeFilter === 'CAMERAS') return d.type === 'TAG' // Assuming TAG maps to cameras
-    return true
-  })
+  const [filterCondominium, setFilterCondominium] = useState('');
+  const [filterApartment, setFilterApartment] = useState('');
+  const [filterResident, setFilterResident] = useState('');
 
-  // Count types
-  const gatewayCount = devices?.filter(d => d.type === 'GATE_CONTROL').length || 0
-  const tagCount = devices?.filter(d => d.type === 'TAG' || d.type === 'TAG_VEHICLE').length || 0
+  const hasSecondaryFilters = filterCondominium || filterApartment || filterResident;
+
+  // Derive options from device data (cascade)
+  const condoOptions = useMemo(
+    () => [...new Set(devices?.map((d) => d.condominium) ?? [])].sort(),
+    [devices],
+  );
+
+  const aptOptions = useMemo(() => {
+    const base = filterCondominium
+      ? devices?.filter((d) => d.condominium === filterCondominium)
+      : devices;
+    return [...new Set(base?.map((d) => d.apartment) ?? [])].sort();
+  }, [devices, filterCondominium]);
+
+  const residentOptions = useMemo(() => {
+    const base = devices?.filter((d) => {
+      const matchCondo = !filterCondominium || d.condominium === filterCondominium;
+      const matchApt = !filterApartment || d.apartment === filterApartment;
+      return matchCondo && matchApt;
+    });
+    return [
+      ...new Set((base?.map((d) => d.residentName).filter(Boolean) as string[]) ?? []),
+    ].sort();
+  }, [devices, filterCondominium, filterApartment]);
+
+  const filteredDevices = useMemo(
+    () =>
+      devices?.filter((d) => {
+        const matchType =
+          activeFilter === 'ALL' ||
+          (activeFilter === 'GATEWAYS' && d.type === 'GATE_CONTROL') ||
+          (activeFilter === 'CAMERAS' && (d.type === 'TAG' || d.type === 'TAG_VEHICLE'));
+        const matchCondo = !filterCondominium || d.condominium === filterCondominium;
+        const matchApt = !filterApartment || d.apartment === filterApartment;
+        const matchResident = !filterResident || d.residentName === filterResident;
+        return matchType && matchCondo && matchApt && matchResident;
+      }),
+    [devices, activeFilter, filterCondominium, filterApartment, filterResident],
+  );
+
+  const gatewayCount = devices?.filter((d) => d.type === 'GATE_CONTROL').length || 0;
+  const tagCount = devices?.filter((d) => d.type === 'TAG' || d.type === 'TAG_VEHICLE').length || 0;
+
+  function handleCondoChange(val: string) {
+    setFilterCondominium(val);
+    setFilterApartment('');
+    setFilterResident('');
+  }
+
+  function handleAptChange(val: string) {
+    setFilterApartment(val);
+    setFilterResident('');
+  }
+
+  function clearSecondaryFilters() {
+    setFilterCondominium('');
+    setFilterApartment('');
+    setFilterResident('');
+  }
 
   return (
     <PageWrapper>
@@ -45,7 +104,7 @@ export default function DevicesPage() {
         <TitleGroup>
           <Title>Todos os dispositivos</Title>
         </TitleGroup>
-        
+
         <MagicButton onClick={() => setIsWizardOpen(true)}>
           <Plus strokeWidth={2.5} size={16} />
           Cadastrar Gateway
@@ -54,20 +113,17 @@ export default function DevicesPage() {
 
       <FilterBar>
         <FilterGroup>
-          <PillFilter 
-            $active={activeFilter === 'ALL'} 
-            onClick={() => setActiveFilter('ALL')}
-          >
+          <PillFilter $active={activeFilter === 'ALL'} onClick={() => setActiveFilter('ALL')}>
             Todos ({devices?.length || 0})
           </PillFilter>
-          <PillFilter 
-            $active={activeFilter === 'CAMERAS'} 
+          <PillFilter
+            $active={activeFilter === 'CAMERAS'}
             onClick={() => setActiveFilter('CAMERAS')}
           >
             Tags ({tagCount})
           </PillFilter>
-          <PillFilter 
-            $active={activeFilter === 'GATEWAYS'} 
+          <PillFilter
+            $active={activeFilter === 'GATEWAYS'}
             onClick={() => setActiveFilter('GATEWAYS')}
           >
             Gateways ({gatewayCount})
@@ -75,20 +131,70 @@ export default function DevicesPage() {
         </FilterGroup>
 
         <ViewToggleGroup>
-          <ViewToggleButton 
-            $active={viewMode === 'GRID'} 
-            onClick={() => setViewMode('GRID')}
-          >
+          <ViewToggleButton $active={viewMode === 'GRID'} onClick={() => setViewMode('GRID')}>
             <LayoutGrid size={18} />
           </ViewToggleButton>
-          <ViewToggleButton 
-            $active={viewMode === 'LIST'} 
-            onClick={() => setViewMode('LIST')}
-          >
+          <ViewToggleButton $active={viewMode === 'LIST'} onClick={() => setViewMode('LIST')}>
             <List size={18} />
           </ViewToggleButton>
         </ViewToggleGroup>
       </FilterBar>
+
+      <SecondaryFilterBar>
+        <FilterSelectWrapper>
+          <FilterSelectLabel>Condomínio</FilterSelectLabel>
+          <FilterSelect
+            $hasValue={!!filterCondominium}
+            value={filterCondominium}
+            onChange={(e) => handleCondoChange(e.target.value)}
+          >
+            <option value="">Todos os condomínios</option>
+            {condoOptions.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </FilterSelect>
+        </FilterSelectWrapper>
+
+        <FilterSelectWrapper>
+          <FilterSelectLabel>Apartamento</FilterSelectLabel>
+          <FilterSelect
+            $hasValue={!!filterApartment}
+            value={filterApartment}
+            onChange={(e) => handleAptChange(e.target.value)}
+            disabled={aptOptions.length === 0}
+          >
+            <option value="">Todos os apartamentos</option>
+            {aptOptions.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </FilterSelect>
+        </FilterSelectWrapper>
+
+        <FilterSelectWrapper>
+          <FilterSelectLabel>Morador</FilterSelectLabel>
+          <FilterSelect
+            $hasValue={!!filterResident}
+            value={filterResident}
+            onChange={(e) => setFilterResident(e.target.value)}
+            disabled={residentOptions.length === 0}
+          >
+            <option value="">Todos os moradores</option>
+            {residentOptions.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </FilterSelect>
+        </FilterSelectWrapper>
+
+        {hasSecondaryFilters && (
+          <ClearFiltersButton onClick={clearSecondaryFilters}>Limpar filtros</ClearFiltersButton>
+        )}
+      </SecondaryFilterBar>
 
       {isLoading ? (
         <div style={{ padding: '4rem', textAlign: 'center', opacity: 0.5, fontSize: '0.9rem' }}>
@@ -96,12 +202,8 @@ export default function DevicesPage() {
         </div>
       ) : viewMode === 'GRID' ? (
         <DeviceGrid>
-          {filteredDevices?.map(device => (
-            <DeviceCard 
-              key={device.id} 
-              device={device} 
-              onSelect={setSelectedDevice} 
-            />
+          {filteredDevices?.map((device) => (
+            <DeviceCard key={device.id} device={device} onSelect={setSelectedDevice} />
           ))}
         </DeviceGrid>
       ) : (
@@ -113,6 +215,5 @@ export default function DevicesPage() {
       <DeviceDetailPanel device={selectedDevice} onClose={() => setSelectedDevice(null)} />
       <DeviceCreationWizard isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} />
     </PageWrapper>
-  )
+  );
 }
-
