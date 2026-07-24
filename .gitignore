@@ -28,3 +28,6 @@ tsc_errors.txt
 tsc_errors_utf8.txt
 git_status_clean.txt
 git_status_utf8.txt
+
+# firebase deploy cache
+.firebase/
