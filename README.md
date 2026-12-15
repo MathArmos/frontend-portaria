@@ -63,5 +63,5 @@ Em dev, `VITE_API_URL` fica vazio e o proxy do Vite cuida das chamadas. O seed d
 - Projeto independente, de 02/2026 a 06/2026, junto com a [API](https://github.com/MathArmos/backend-portaria).
 - O agente nunca teve usuários reais, e a infraestrutura foi removida em 08/2026. Nada está no ar.
 - As telas de ocorrências, dispositivos e login usam a API. A criação de ocorrência e o perfil do morador ainda não, e o dashboard não foi feito.
-- Os nomes, apartamentos e placas usados como exemplo no código são fictícios. <!-- PENDENTE: confirmar que os nomes de ATENDENTES e SAMPLE_PAYLOAD (src/modules/occurrences/config/occurrenceTypes.ts) são fictícios -->
+- Os nomes, apartamentos e placas usados como exemplo no código são fictícios.
 - Este repositório é uma cópia do repositório de trabalho, com o histórico filtrado: saíram os documentos internos e os mocks de tela.
