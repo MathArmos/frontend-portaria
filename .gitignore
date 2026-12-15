@@ -31,3 +31,11 @@ git_status_utf8.txt
 
 # firebase deploy cache
 .firebase/
+
+# Ferramentas internas e documentos de trabalho (ficam fora do repositório)
+.claude/
+.agents/
+.specs/
+.snapshots/
+/skills/
+/mocks/
